@@ -1,4 +1,4 @@
-/* 72crm 风格详情抽屉：横向 tab 切换 */
+/* 72crm 风格详情抽屉：左侧垂直 tab 切换（1:1 复刻） */
 (function(){
   document.addEventListener('click', function(e){
     var t = e.target.closest('[data-sdtab]');

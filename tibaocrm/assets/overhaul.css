@@ -881,3 +881,87 @@ body.pg{ padding:var(--page-pad) }
 .rp-topbar{display:flex;align-items:center;gap:14px;padding:10px 12px;background:var(--bg-hover);border-radius:6px;margin-bottom:10px}
 .rp-bi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 12px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:6px}
 .rp-save-bar{display:flex;margin-top:14px;padding:12px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:6px}
+
+/* ===== 72crm 风格甘特时间轴（线索/客户时间轴） ===== */
+.wk-timeline-card{overflow:hidden}
+.wk-toolbar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--border-light);gap:10px;flex-wrap:wrap}
+.wk-toolbar-left,.wk-toolbar-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.wk-toolbar-label{font-size:12px;color:var(--text-2)}
+.wk-type-tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 8px;border-radius:3px;background:var(--bg-hover);color:var(--text-3);cursor:pointer;opacity:.5}
+.wk-type-tag.on{opacity:1;background:var(--primary-bg);color:var(--primary)}
+.wk-tag-dot,.wk-leg-dot{width:7px;height:7px;border-radius:2px;display:inline-block;flex-shrink:0}
+.wk-tag-dot.d0,.wk-leg-dot.d0{background:#5b8def}
+.wk-tag-dot.d1,.wk-leg-dot.d1{background:#37b389}
+.wk-tag-dot.d2,.wk-leg-dot.d2{background:#f5a623}
+.wk-tag-dot.d3,.wk-leg-dot.d3{background:#9aa3b2}
+.wk-grid{position:relative;min-width:900px}
+.wk-grid-header{display:grid;grid-template-columns:360px 1fr 1fr 1fr 1fr;height:40px;border-bottom:1px solid var(--border-light);background:var(--bg-hover)}
+.wk-grid-header .left-cols-blk{display:flex;border-right:1px solid var(--border-light)}
+.wk-grid-header .left-col-header{display:flex;align-items:center;padding:0 12px;font-size:12px;color:var(--text-2);font-weight:600;border-right:1px solid var(--border-light)}
+.wk-grid-header .blk{border-right:1px solid var(--border-light)}
+.wk-grid-header .blk-title{display:flex;align-items:center;justify-content:center;height:100%;font-size:12px;color:var(--text-2);font-weight:600}
+.wk-today-line{position:absolute;top:40px;bottom:0;width:2px;background:var(--error);z-index:3;pointer-events:none}
+.wk-today-flag{position:absolute;top:-18px;left:50%;transform:translateX(-50%);background:var(--error);color:#fff;font-size:10px;padding:1px 6px;border-radius:3px;white-space:nowrap}
+.wk-rows{padding-top:0}
+.wk-row{display:grid;grid-template-columns:360px 1fr;height:44px;border-bottom:1px solid var(--border-light)}
+.wk-row:last-child{border-bottom:0}
+.wk-row-left{display:flex;border-right:1px solid var(--border-light)}
+.wk-row-left .left-col{display:flex;align-items:center;padding:0 12px;font-size:12px;color:var(--text);border-right:1px solid var(--border-light);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wk-row-left .left-col.clickable{color:var(--primary);cursor:pointer}
+.wk-row-left .left-col.clickable:hover{text-decoration:underline}
+.wk-row-right{position:relative;overflow:hidden}
+.wk-baseline{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),var(--border-light) calc(25% - 1px),var(--border-light) 25%)}
+.wk-pill{position:absolute;top:50%;transform:translateY(-50%);height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;min-width:18px;z-index:2;cursor:pointer;opacity:.9;transition:opacity .15s}
+.wk-pill:hover{opacity:1;height:20px}
+.wk-pill span{font-size:10px;color:#fff;white-space:nowrap;padding:0 6px;overflow:hidden;text-overflow:ellipsis}
+.wk-pill.pblue{background:#5b8def}
+.wk-pill.pgreen{background:#37b389}
+.wk-pill.pyellow{background:#f5a623}
+.wk-pill.pgray{background:#9aa3b2}
+.wk-legend{display:flex;gap:16px;align-items:center;padding:10px 14px;font-size:11px;color:var(--text-2);flex-wrap:wrap}
+.wk-legend span{display:inline-flex;align-items:center;gap:5px}
+
+/* ===== 72crm 列表页工具栏：显示筛选选项 ===== */
+.wk-show-label{font-size:12px;color:var(--text-2);margin-left:8px;flex-shrink:0}
+.wk-show-opt{font-size:12px;color:var(--text-2);padding:4px 10px;border-radius:14px;cursor:pointer;white-space:nowrap}
+.wk-show-opt:hover{background:var(--bg-hover)}
+.wk-show-opt.on{background:var(--primary-bg);color:var(--primary);font-weight:600}
+
+/* ===== 72crm 风格详情抽屉（客户/线索详情） ===== */
+.sd-card{background:var(--bg-card);border:1px solid var(--border-light);border-radius:8px;overflow:hidden}
+.sd-top{display:flex;justify-content:space-between;align-items:flex-start;padding:16px 20px;border-bottom:1px solid var(--border-light);gap:16px;flex-wrap:wrap}
+.sd-top-main{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sd-name{font-size:18px;font-weight:600;color:var(--text)}
+.sd-top-fields{font-size:12px;color:var(--text-2);margin-top:7px}
+.sd-top-ops{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sd-tabs{display:flex;gap:0;border-bottom:1px solid var(--border-light);overflow-x:auto;scrollbar-width:none;background:var(--bg-hover)}
+.sd-tabs::-webkit-scrollbar{display:none}
+.sd-tab{padding:11px 16px;font-size:13px;color:var(--text-2);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}
+.sd-tab:hover{color:var(--primary)}
+.sd-tab.on{color:var(--primary);border-bottom-color:var(--primary);font-weight:600;background:var(--bg-card)}
+.sd-pane{padding:18px 20px;min-height:280px}
+.sd-quickbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.sd-quick{padding:6px 12px;border:1px solid var(--border-light);border-radius:4px;font-size:12px;color:var(--text-2);cursor:pointer;background:var(--bg-card)}
+.sd-quick:hover{border-color:var(--primary);color:var(--primary)}
+.sd-pending{border:1px solid var(--border-light);border-radius:8px;padding:14px 16px;margin-bottom:18px}
+.sd-pending-h{font-size:13px;font-weight:600;margin-bottom:8px}
+.sd-pending-ops{display:flex;gap:16px;margin-top:10px}
+.sd-link{color:var(--primary);font-size:12px;cursor:pointer}
+.sd-act-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border-light)}
+.sd-act-h .t{font-size:14px;font-weight:600;margin-right:8px}
+.sd-feed{display:flex;gap:10px;padding:12px 0;border-bottom:1px dashed var(--border-light)}
+.sd-feed-av{width:30px;height:30px;border-radius:50%;background:var(--primary-bg);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.sd-feed-b{flex:1;min-width:0}
+.sd-feed-t{font-size:13px;color:var(--text);margin-bottom:4px}
+.sd-feed-c{font-size:12px;color:var(--text-2);line-height:1.6}
+.sd-feed-m{font-size:11px;color:var(--text-3);margin-top:6px}
+.sd-more{text-align:center;padding:16px}
+.sd-info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px}
+.sd-info-cell{display:flex;padding:11px 0;border-bottom:1px dashed var(--border-light);font-size:13px;gap:12px}
+.sd-info-k{width:110px;flex-shrink:0;color:var(--text-2);text-align:right}
+.sd-info-v{flex:1;color:var(--text)}
+.sd-360-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.sd-360-card{border:1px solid var(--border-light);border-radius:8px;padding:14px 16px}
+.sd-360-t{font-size:13px;font-weight:600;margin-bottom:8px;color:var(--primary)}
+.sd-360-b{font-size:12px;color:var(--text-2);line-height:1.7}
+.sd-foot{display:flex;gap:10px;padding:12px 20px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:8px;margin-top:14px}

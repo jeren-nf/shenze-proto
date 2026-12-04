@@ -11,6 +11,7 @@ const PAGES = {
   "b-01-02":{t:"我的承接",f:"b-01-02-my-inherit.html",app:"front",ic:"inbox"},
   "b-06":{t:"仪表盘",f:"b-06-dashboard.html",app:"front",ic:"trend-up"},
   "b-02-01":{t:"线索",f:"b-02-01-leads.html",app:"front",ic:"magnet"},
+  "b-02-01d":{t:"线索详情",f:"b-02-01d-lead-detail.html",app:"front",ic:"file-text",hidden:1},
   "b-02-02":{t:"线索池",f:"b-02-02-lead-pool.html",app:"front",ic:"waves"},
   "b-02-03":{t:"线索时间轴",f:"b-02-03-lead-timeline.html",app:"front",ic:"clock"},
   "b-03-01":{t:"公海",f:"b-03-01-public-sea.html",app:"front",ic:"waves"},
@@ -177,7 +178,7 @@ function toast(msg){ // 前置声明，addTab 中 15 个上限提示用到
 }
 
 // 版本参数：避免本地预览时 iframe 命中旧页面缓存
-const BUILD_VER="20261204k";
+const BUILD_VER="20261204l";
 function pageURL(f){return "pages/"+f+"?v="+BUILD_VER+"&t="+(cfg.theme||"blue")+"&fs="+(cfg.fontSize||"standard");}
 view.addEventListener("load",syncFrameTheme);
 function openPage(id){

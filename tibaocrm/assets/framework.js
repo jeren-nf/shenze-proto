@@ -6,6 +6,7 @@
 /* ============ 页面注册表 ============ */
 const PAGES = {
   // 业务前台
+  "b-00-profile":{t:"个人信息",f:"b-00-profile.html",app:"front",ic:"user"},
   "b-01":{t:"工作台",f:"b-01-workbench.html",app:"front",ic:"home"},
   "b-01-02":{t:"我的承接",f:"b-01-02-my-inherit.html",app:"front",ic:"inbox"},
   "b-06":{t:"仪表盘",f:"b-06-dashboard.html",app:"front",ic:"trend-up"},
@@ -71,8 +72,8 @@ const PAGES = {
   "a-07-02":{t:"区域国家城市",f:"a-07-02-regions.html",app:"admin",ic:"globe"},
   "a-08":{t:"提醒助手",f:"a-08-reminders.html",app:"admin",ic:"alarm"},
   "a-09":{t:"部门成员",f:"a-09-members.html",app:"admin",ic:"users"},
-  "a-09-01d":{t:"离职继承",f:"a-09-01d-handover.html",app:"admin",ic:"shuffle",hidden:1},
-  "a-09-01e":{t:"交接单",f:"a-09-01e-handover-list.html",app:"admin",ic:"file-text"},
+  "a-09-01d":{t:"离职继承",f:"a-09-01d-handover.html",app:"admin",ic:"shuffle"},
+  "a-09-01e":{t:"交接单",f:"a-09-01e-handover-list.html",app:"admin",ic:"file-text",hidden:1},
   "a-09-01f":{t:"交接单详情",f:"a-09-01f-handover-detail.html",app:"admin",ic:"file-text",hidden:1},
   "a-10":{t:"系统角色",f:"a-10-roles.html",app:"admin",ic:"shield"},
   "a-11-01":{t:"用户操作日志",f:"a-11-01-log-operation.html",app:"admin",ic:"file-text"},
@@ -95,7 +96,7 @@ const PAGES = {
 
 /* 业务前台菜单树（一级模块 + 二级菜单） */
 const NAV_FRONT = [
-  {mod:"首页",ic:"home",items:[["工作台","b-01"],["我的承接","b-01-02"],["仪表盘","b-06"]]},
+  {mod:"首页",ic:"home",items:[["工作台","b-01"],["仪表盘","b-06"]]},
   {mod:"邮件中心",ic:"mail",items:[["邮箱","b-07-02"],["写邮件","b-07-04"],["客户速查","b-07-05"],["邮箱绑定","b-07-01"]]},
   {mod:"即刻沟通",ic:"chat",items:[["会话","b-08-03"],["好友","b-08-05"]]},
   {mod:"AI智能体",ic:"sparkles",items:[["三维获客智能体","b-09-01"],["线索/客户背调智能体","b-09-02"],["营销内容生成智能体","b-09-03"],["客户盘活智能体","b-09-05"]]},
@@ -116,7 +117,8 @@ const NAV_ADMIN = [
   {mod:"业务规则",ic:"ruler",items:[["SLA 控制台","a-06-04"],["线索池规则","a-06-01"],["客户公海规则","a-06-02"],["阶段流程","a-06-03"]]},
   {mod:"自定义数据",ic:"puzzle",items:[["自定义字段","a-07-01"],["区域国家城市","a-07-02"]]},
   {mod:"提醒设置",ic:"alarm",items:[["提醒助手","a-08"]]},
-  {mod:"组织权限",ic:"shield",items:[["部门成员","a-09"],["交接单","a-09-01e"],["离职交接发起","a-09-01d"],["系统角色","a-10"]]},
+  {mod:"公司通讯录",ic:"users",items:[["部门成员管理","a-09"]]},
+  {mod:"角色权限管理",ic:"shield",items:[["系统角色","a-10"]]},
   {mod:"系统日志",ic:"file-text",items:[["用户操作日志","a-11-01"],["登录日志","a-11-02"],["数据导入导出","a-11-03"]]},
 ];
 const HOME = {front:"b-01",admin:"a-01"};
@@ -175,7 +177,7 @@ function toast(msg){ // 前置声明，addTab 中 15 个上限提示用到
 }
 
 // 版本参数：避免本地预览时 iframe 命中旧页面缓存
-const BUILD_VER="20261204j";
+const BUILD_VER="20261204k";
 function pageURL(f){return "pages/"+f+"?v="+BUILD_VER+"&t="+(cfg.theme||"blue")+"&fs="+(cfg.fontSize||"standard");}
 view.addEventListener("load",syncFrameTheme);
 function openPage(id){
@@ -396,7 +398,7 @@ document.addEventListener("click",function(e){
   }
   if(e.target.closest("#styleSetBtn")){document.getElementById("avatarMenu").classList.remove("show");show(document.getElementById("stylePanel"));return;}
   if(e.target.closest("#helpBtn")){hideFloats();toast("帮助中心页面后续设计");return;}
-  if(e.target.closest("#profileBtn")){hideFloats();toast("基本信息：程静 · 租户管理员 · 广州恒秋进出口贸易有限公司 · 销售部");return;}
+  if(e.target.closest("#profileBtn")){hideFloats();openPage("b-00-profile");return;}
   // 退出登录：二次确认
   if(e.target.closest("#logoutBtn")){hideFloats();document.getElementById("logoutConfirm").classList.add("show");return;}
   if(e.target.id==="logoutCancel"){document.getElementById("logoutConfirm").classList.remove("show");return;}

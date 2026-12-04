@@ -828,3 +828,56 @@ body.pg{ padding:var(--page-pad) }
 .sl-field>b{font-weight:500;flex:1}
 .sl-note{background:var(--primary-bg);border-radius:8px;padding:12px 14px;font-size:12px;color:var(--primary);line-height:1.6}
 .drawer-sub{color:var(--text-3);font-size:12px;margin-top:3px}
+
+/* ===== 个人中心（1:1 复刻 72crm 个人信息页布局） ===== */
+.pf-wrap{display:flex;gap:0;min-height:calc(100vh - 90px);background:var(--bg-page)}
+.pf-side{width:210px;flex-shrink:0;background:var(--bg-card);border-right:1px solid var(--border-light);padding:16px 12px}
+.pf-user{display:flex;align-items:center;gap:10px;padding:4px 8px 16px;border-bottom:1px solid var(--border-light);margin-bottom:10px}
+.pf-avatar{width:36px;height:36px;border-radius:50%;background:#e8edf5;color:var(--text-2);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.pf-avatar.lg{width:54px;height:54px;font-size:14px;margin-right:12px}
+.pf-uname{font-size:13px;font-weight:600;color:var(--text)}
+.pf-menu-item{padding:10px 12px;border-radius:6px;font-size:13px;color:var(--text-2);cursor:pointer;margin-bottom:3px;display:flex;align-items:center;gap:8px}
+.pf-menu-item:hover{background:var(--bg-hover)}
+.pf-menu-item.on{background:var(--primary-bg);color:var(--primary);font-weight:600;position:relative}
+.pf-menu-item.on::after{content:'';position:absolute;right:10px;width:6px;height:6px;border-radius:50%;background:var(--error)}
+.pf-main{flex:1;padding:20px 24px;background:var(--bg-card);margin:0;min-width:0}
+.pf-title{font-size:16px;font-weight:600;margin-bottom:22px;color:var(--text)}
+.pf-subtitle{font-size:14px;font-weight:600;margin:28px 0 12px;color:var(--text)}
+.pf-form{max-width:920px}
+.pf-row{display:grid;grid-template-columns:110px 1fr 110px 1fr;gap:8px 12px;align-items:center;margin-bottom:18px}
+.pf-form.single .pf-row{grid-template-columns:110px 1fr}
+.pf-avatar-row{grid-template-columns:110px 1fr}
+.pf-label{font-size:13px;color:var(--text-2);text-align:right;position:relative}
+.pf-label.req::before{content:'*';color:var(--error);position:absolute;left:-8px}
+.pf-field{display:flex;align-items:center;gap:10px;min-height:34px}
+.pf-input{width:100%;max-width:320px;height:34px;border:1px solid var(--border);border-radius:4px;padding:0 10px;font-size:13px;color:var(--text);background:var(--bg-card)}
+.pf-input[readonly]{background:var(--bg-hover);color:var(--text-3)}
+.pf-hint{font-size:12px;color:var(--text-3)}
+.pf-btn{height:32px;padding:0 14px;border-radius:4px;font-size:13px;cursor:pointer;border:1px solid var(--border);background:var(--bg-card);color:var(--text)}
+.pf-btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.pf-btn.ghost{color:var(--primary);border-color:var(--primary)}
+.pf-btn.sm{height:26px;padding:0 10px;font-size:12px}
+.pf-bind{max-width:920px;border-top:1px solid var(--border-light)}
+.pf-bind-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--border-light);font-size:13px}
+.pf-bind-k{width:90px;color:var(--text-2);flex-shrink:0}
+.pf-bind-v{flex:1;color:var(--text-2)}
+
+/* ===== 角色权限管理（1:1 复刻 72crm 角色权限 tab） ===== */
+.rp-head{background:var(--bg-card);border:1px solid var(--border-light);border-radius:8px;padding:12px 16px;margin-bottom:14px}
+.rp-h-title{font-size:14px;font-weight:600;margin-bottom:10px}
+.rp-role-tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rp-role-tabs span{padding:6px 12px;border-radius:4px;font-size:12px;color:var(--text-2);background:var(--bg-hover);cursor:pointer}
+.rp-role-tabs span.on{background:var(--primary);color:#fff}
+.rp-role-tabs .rp-create{color:var(--primary);background:var(--primary-bg)}
+.rp-tabs{margin-bottom:0}
+.rp-main-tabs{margin-bottom:12px}
+.rp-module{border:1px solid var(--border-light);border-radius:6px;margin-bottom:8px;background:var(--bg-card)}
+.rp-mod-head{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-bottom:1px dashed var(--border-light)}
+.rp-mod-name{font-weight:600;font-size:13px;color:var(--text)}
+.rp-field-auth{font-size:12px;color:var(--primary);cursor:pointer;display:flex;align-items:center;gap:4px}
+.rp-ops{padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px 12px}
+.perm-cb{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--text-2);cursor:pointer;white-space:nowrap}
+.perm-cb.all{color:var(--primary);font-weight:600}
+.rp-topbar{display:flex;align-items:center;gap:14px;padding:10px 12px;background:var(--bg-hover);border-radius:6px;margin-bottom:10px}
+.rp-bi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 12px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:6px}
+.rp-save-bar{display:flex;margin-top:14px;padding:12px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:6px}

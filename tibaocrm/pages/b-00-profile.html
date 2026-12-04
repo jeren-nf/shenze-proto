@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人信息 · TiBAO CRM</title>
+<script>(function(){try{var m=new URLSearchParams(location.search);var t=m.get('t');if(t&&t!=='blue')document.documentElement.setAttribute('data-theme',t);var f=m.get('fs');if(f&&f!=='standard')document.documentElement.setAttribute('data-fontsize',f);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/theme.css?v=20261204k">
+<link rel="stylesheet" href="../assets/overhaul.css?v=20261204k"></head>
+<body class="pg">
+<div class="pf-wrap">
+      <aside class="pf-side">
+      <div class="pf-user"><div class="pf-avatar">天宝</div><div class="pf-uname">天宝</div></div>
+      <nav class="pf-menu"><div class="pf-menu-item on" data-pf="info">个人信息</div><div class="pf-menu-item " data-pf="pw">账号密码</div><div class="pf-menu-item " data-pf="inherit">离职继承</div></nav>
+    </aside>
+      <div class="pf-main">
+        <div class="pf-pane" data-pfpane="info" style="display:block">
+      <div class="pf-title">个人信息</div>
+      <div class="pf-form">
+        <div class="pf-row pf-avatar-row">
+          <div class="pf-label">头像</div><div class="pf-field"><div class="pf-avatar lg">天宝</div><button class="pf-btn ghost">更换头像</button></div>
+        </div>
+        <div class="pf-row">
+          <div class="pf-label req">姓名</div><div class="pf-field"><input class="pf-input" value="天宝"></div>
+          <div class="pf-label req">手机号(登录名)</div><div class="pf-field"><input class="pf-input" value="186 2062 1436" readonly></div>
+        </div>
+        <div class="pf-row">
+          <div class="pf-label">直属上级</div><div class="pf-field"><input class="pf-input" value="何强（销售总监）"></div>
+          <div class="pf-label">性别</div><div class="pf-field"><select class="pf-input"><option>请选择</option><option>男</option><option>女</option></select></div>
+        </div>
+        <div class="pf-row">
+          <div class="pf-label">邮箱</div><div class="pf-field"><input class="pf-input" value="tianbao@tibao.com"></div>
+          <div class="pf-label">部门</div><div class="pf-field"><input class="pf-input" value="销售一部 / 默认部门"></div>
+        </div>
+        <div class="pf-row">
+          <div class="pf-label">岗位</div><div class="pf-field"><input class="pf-input" value="标准岗位 · 销售主管"></div>
+          <div class="pf-label"></div><div class="pf-field"></div>
+        </div>
+        <div class="pf-row"><div class="pf-label"></div><div class="pf-field"><button class="pf-btn primary" data-toast="个人信息已保存">保存</button></div></div>
+      </div>
+      <div class="pf-subtitle">绑定信息</div>
+      <div class="pf-bind">
+        <div class="pf-bind-row"><span class="pf-bind-k">手机号</span><span class="pf-bind-v">已验证　18620621436</span></div>
+        <div class="pf-bind-row"><span class="pf-bind-k">邮箱</span><span class="pf-bind-v">未验证　绑定邮箱后可用邮箱登录</span><button class="pf-btn ghost sm" data-toast="邮箱验证链接已发送">验证</button></div>
+        <div class="pf-bind-row"><span class="pf-bind-k">企业微信</span><span class="pf-bind-v">未绑定　绑定后可同步会话与聊天侧边栏跟进</span><button class="pf-btn ghost sm" data-toast="正在跳转企业微信绑定">绑定</button></div>
+      </div>
+    </div>
+        <div class="pf-pane" data-pfpane="pw" style="display:none">
+      <div class="pf-title">账号密码</div>
+      <div class="pf-form single">
+        <div class="pf-row"><div class="pf-label req">原密码</div><div class="pf-field"><input class="pf-input" type="password" placeholder="请输入原密码"></div></div>
+        <div class="pf-row"><div class="pf-label req">新密码</div><div class="pf-field"><input class="pf-input" type="password" placeholder="请输入新密码"><span class="pf-hint">密码规则：6-16 位，必须包含字母、数字。</span></div></div>
+        <div class="pf-row"><div class="pf-label req">确认密码</div><div class="pf-field"><input class="pf-input" type="password" placeholder="请再次输入新密码"></div></div>
+        <div class="pf-row"><div class="pf-label"></div><div class="pf-field"><button class="pf-btn primary" data-toast="密码已修改，下次登录生效">保存</button></div></div>
+      </div>
+    </div>
+        <div class="pf-pane" data-pfpane="inherit" style="display:none">
+      <div class="pf-title">离职继承</div>
+      <div class="grid g4"><div class="stat"><div class="s-k">待确认承接</div><div class="s-v">2</div><div class="s-d">其中 1 项临近超时</div></div><div class="stat"><div class="s-k">已承接客户</div><div class="s-v">28</div><div class="s-d">其中 A 级 6</div></div><div class="stat"><div class="s-k">已承接线索</div><div class="s-v">12</div><div class="s-d">跟进中 9</div></div><div class="stat"><div class="s-k">待办 / SLA</div><div class="s-v">15</div><div class="s-d">3 项即将超时</div></div></div>
+      <div class="notice warn" style="margin:12px 0">有 2 项交接等待你确认，确认后对象归属与 SLA 计时正式生效。</div>
+      <div class="tabs"><div class="tab on" data-inhtab="todo">待确认交接</div><div class="tab" data-inhtab="done">已承接</div><div class="tab" data-inhtab="msg">交接消息</div></div>
+      <div class="inh-pane" data-inhpane="todo"><div class="card"><div class="card-h"><span class="t">待确认交接</span></div><table class="tbl"><thead><tr><th>交接单号</th><th>原负责人</th><th>交接资产</th><th>发起时间</th><th>状态</th><th>操作</th><th>操作</th></tr></thead><tbody><tr><td><span class='link' data-link='a-09-01f'>HO-20261204-002</span></td><td>孙浩（国际业务部）</td><td>客户 16 · 线索 8 · 商机 5</td><td><span class="tag blue">待接手确认</span></td><td class="ops"><button class="btn primary" data-toast="已确认承接，对象归属与 SLA 已生效">确认承接</button><button class="btn link" data-link="a-09-01f">查看交接单</button></td></tr><tr><td><span class='link' data-link='a-09-01f'>HO-20261128-003</span></td><td>张伟（销售二部）</td><td>客户 9 · 线索 4 · 商机 2</td><td><span class="tag blue">待接手确认</span></td><td class="ops"><button class="btn primary" data-toast="已确认承接，对象归属与 SLA 已生效">确认承接</button><button class="btn link" data-link="a-09-01f">查看交接单</button></td></tr></tbody></table></div></div>
+      <div class="inh-pane" data-inhpane="done" style="display:none"><div class="card"><div class="card-h"><span class="t">已承接资产</span></div><table class="tbl"><thead><tr><th>对象</th><th>类型</th><th>原负责人</th><th>交接单</th><th>承接时间</th><th>操作</th><th>操作</th></tr></thead><tbody><tr><td>ABC GmbH</td><td>客户</td><td>天宝</td><td><span class='link' data-link='a-09-01f'>HO-20261204-001</span></td><td>12-04 09:35</td><td><span class='link' data-link='b-03-02d'>查看客户</span></td><td class="ops"></td></tr><tr><td>Nord Parts</td><td>客户</td><td>天宝</td><td><span class='link' data-link='a-09-01f'>HO-20261204-001</span></td><td>12-04 09:35</td><td><span class='link' data-link='b-03-02d'>查看客户</span></td><td class="ops"></td></tr><tr><td>Sunrise LLC 询盘</td><td>线索</td><td>天宝</td><td><span class='link' data-link='a-09-01f'>HO-20261204-001</span></td><td>12-04 09:35</td><td><span class='link' data-link='b-02-01'>查看线索</span></td><td class="ops"></td></tr></tbody></table></div></div>
+      <div class="inh-pane" data-inhpane="msg" style="display:none"><div class="card"><div class="card-h"><span class="t">交接消息</span></div><table class="tbl"><thead><tr><th>来源</th><th>内容</th><th>时间</th><th>状态</th><th>操作</th></tr></thead><tbody><tr><td>系统通知</td><td>你承接天宝名下 29 个客户与商机，点击查看交接清单</td><td>12-04 09:35</td><td><span class="tag green">已读</span></td><td class="ops"></td></tr><tr><td>系统通知</td><td>孙浩发起交接 HO-20261204-002，等待你确认</td><td>12-04 10:02</td><td><span class="tag blue">未读</span></td><td class="ops"></td></tr></tbody></table></div></div>
+    </div>
+      </div>
+    </div>
+<script src="../assets/page.js?v=20261204k"></script>
+<script src="../assets/profile.js?v=20261204k"></script>
+</body></html>

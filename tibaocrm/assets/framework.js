@@ -41,7 +41,6 @@ const PAGES = {
   "b-10-01":{t:"我的积分",f:"b-10-01-my-credits.html",app:"front",ic:"coin"},
   "b-11-01":{t:"产品列表",f:"b-11-01-products.html",app:"front",ic:"box"},
   "b-11-02":{t:"购物车",f:"b-11-02-cart.html",app:"front",ic:"cart"},
-  "b-11-03":{t:"产品销售管控",f:"b-11-03-product-control.html",app:"front",ic:"shield"},
   "b-12-01":{t:"报价单列表",f:"b-12-01-quotations.html",app:"front",ic:"receipt"},
   "b-13-01":{t:"订单列表",f:"b-13-01-orders.html",app:"front",ic:"calc"},
   "b-13-02":{t:"订单变更",f:"b-13-02-order-changes.html",app:"front",ic:"shuffle"},
@@ -80,6 +79,7 @@ const PAGES = {
   "a-11-01":{t:"用户操作日志",f:"a-11-01-log-operation.html",app:"admin",ic:"file-text"},
   "a-11-02":{t:"登录日志",f:"a-11-02-log-login.html",app:"admin",ic:"file-text"},
   "a-11-03":{t:"数据导入导出",f:"a-11-03-log-data.html",app:"admin",ic:"file-text"},
+  "a-12":{t:"产品销售管控",f:"a-12-product-control.html",app:"admin",ic:"shield"},
   // 平台端（admin/index.html 加载，本框架不开）
   "p-01-01":{t:"租户列表",f:"p-01-01-tenants.html",app:"platform",ic:"building"},
   "p-01-02":{t:"创建租户",f:"p-01-02-tenant-create.html",app:"platform",ic:"plus"},
@@ -104,7 +104,7 @@ const NAV_FRONT = [
   {mod:"线索管理",ic:"magnet",items:[["线索","b-02-01"],["线索池","b-02-02"],["线索时间轴","b-02-03"]]},
   {mod:"客户管理",ic:"users",items:[["公海","b-03-01"],["客户","b-03-02"],["联系人","b-03-03"],["客户时间轴","b-03-04"],["跟进记录","b-03-05"]]},
   {mod:"商机管理",ic:"briefcase",items:[["商机列表","b-04-01"]]},
-  {mod:"产品管理",ic:"box",items:[["产品列表","b-11-01"],["产品销售管控","b-11-03"],["购物车","b-11-02"]]},
+  {mod:"产品管理",ic:"box",items:[["产品列表","b-11-01"],["购物车","b-11-02"]]},
   {mod:"报价管理",ic:"receipt",items:[["报价单列表","b-12-01"]]},
   {mod:"订单管理",ic:"calc",items:[["订单列表","b-13-01"],["订单变更","b-13-02"],["订单评审","b-13-03"]]},
   {mod:"其他",ic:"folder",items:[["出运计划单","b-14-01"],["订单执行跟进","b-14-02"],["客户库存订单","b-14-03"],["订单取消库存汇总","b-14-04"],["销售定价","b-14-05"],["历史出库单","b-14-06"],["出库单明细","b-14-07"],["销售下达订单金额","b-14-08"],["计划采购明细","b-14-09"],["销售历史","b-14-10"],["报价历史","b-14-11"]]},
@@ -116,6 +116,7 @@ const NAV_ADMIN = [
   {mod:"业务审批",ic:"check-circle",items:[["审批流列表","a-04"]]},
   {mod:"业绩目标",ic:"target",items:[["业绩目标","a-05"]]},
   {mod:"业务规则",ic:"ruler",items:[["SLA 控制台","a-06-04"],["线索池规则","a-06-01"],["客户公海规则","a-06-02"],["阶段流程","a-06-03"]]},
+  {mod:"产品管理",ic:"box",items:[["产品销售管控","a-12"]]},
   {mod:"自定义数据",ic:"puzzle",items:[["自定义字段","a-07-01"],["区域国家城市","a-07-02"]]},
   {mod:"提醒设置",ic:"alarm",items:[["提醒助手","a-08"]]},
   {mod:"公司通讯录",ic:"users",items:[["部门成员管理","a-09"]]},
@@ -178,7 +179,7 @@ function toast(msg){ // 前置声明，addTab 中 15 个上限提示用到
 }
 
 // 版本参数：避免本地预览时 iframe 命中旧页面缓存
-const BUILD_VER="20261204m";
+const BUILD_VER="20261204n";
 function pageURL(f){return "pages/"+f+"?v="+BUILD_VER+"&t="+(cfg.theme||"blue")+"&fs="+(cfg.fontSize||"standard");}
 view.addEventListener("load",syncFrameTheme);
 function openPage(id){

@@ -57,7 +57,7 @@ const PAGES = {
   "b-14-10":{t:"销售历史",f:"b-14-10-sales-history.html",app:"front",ic:"folder"},
   "b-14-11":{t:"报价历史",f:"b-14-11-quote-history.html",app:"front",ic:"folder"},
   // 管理后台
-  "a-01":{t:"AI监控首页",f:"a-01-ai-home.html",app:"admin",ic:"chart-bar"},
+  "a-01":{t:"首页",f:"a-01-ai-home.html",app:"admin",ic:"chart-bar"},
   "a-02-01":{t:"智能体配置",f:"a-02-01-agents.html",app:"admin",ic:"sparkles"},
   "a-02-02":{t:"智能体详情",f:"a-02-02-agent-detail.html",app:"admin",ic:"sparkles",hidden:1},
   "a-03":{t:"AI积分制",f:"a-03-credits.html",app:"admin",ic:"coin"},
@@ -111,7 +111,7 @@ const NAV_FRONT = [
 ];
 /* 管理后台菜单树 */
 const NAV_ADMIN = [
-  {mod:"首页",ic:"chart-bar",items:[["AI监控首页","a-01"]]},
+  {mod:"首页",ic:"chart-bar",items:[["首页","a-01"]]},
   {mod:"AI管理",ic:"sparkles",items:[["智能体配置","a-02-01"],["AI积分制","a-03"]]},
   {mod:"业务审批",ic:"check-circle",items:[["审批流列表","a-04"]]},
   {mod:"业绩目标",ic:"target",items:[["业绩目标","a-05"]]},
@@ -179,7 +179,7 @@ function toast(msg){ // 前置声明，addTab 中 15 个上限提示用到
 }
 
 // 版本参数：避免本地预览时 iframe 命中旧页面缓存
-const BUILD_VER="20261204o";
+const BUILD_VER="20261204p";
 function pageURL(f){return "pages/"+f+"?v="+BUILD_VER+"&t="+(cfg.theme||"blue")+"&fs="+(cfg.fontSize||"standard");}
 view.addEventListener("load",syncFrameTheme);
 function openPage(id){
@@ -340,13 +340,53 @@ function toggleAiFull(){
 function renderSeg(elId,val){const el=document.getElementById(elId);if(!el)return;el.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===val));}
 function renderSwatches(){const el=document.getElementById("swatches");el.innerHTML=Object.keys(THEME_META).map(k=>`<div class="swatch ${cfg.theme===k?"on":""}" data-v="${k}" style="background:${THEME_META[k]}" title="${k}">${cfg.theme===k?ICONS.svg("check"):""}</div>`).join("");}
 
-/* ============ 消息 ============ */
+/* ============ 消息中心（1:1 复刻 72crm：通知 / 消息提醒 + 公告） ============ */
 const BELLS=[
-  {ic:"alarm",tt:"公海回收预警：客户「恒星贸易」3 天后自动回收",dd:"10 分钟前",link:"b-03-01"},
-  {ic:"check-circle",tt:"AI token 审批：员工「李雷」的申请待你处理",dd:"1 小时前",link:"a-04"},
-  {ic:"briefcase",tt:"商机停滞提醒：「ABC GmbH 采购订单」已 12 天无跟进",dd:"今天 09:20",link:"b-04-01"},
+  {ic:"calendar",tt:"日程提醒",desc:["admin 邀请您参与","《拜访》","的日程，请及时查看"],click:"《拜访》",
+   brief:[["日程内容","拜访"],["日程类型","见面拜访"],["起止时间","2026-11-28 13:30:00-2026-11-28 14:30:00"],["关联业务","线索-佛山市扬帆人力资源有限公司"]],
+   dd:"1周前",link:"b-05-01",unread:true},
+  {ic:"briefcase",tt:"商机提醒",desc:["商机","「ABC GmbH 采购订单」","已 12 天无跟进，请及时联系客户"],click:"「ABC GmbH 采购订单」",
+   brief:[["商机名称","ABC GmbH 采购订单"],["商机金额","€86,000"],["当前阶段","方案报价"],["负责人","李雷"]],
+   dd:"今天 09:20",link:"b-04-01",unread:true},
+  {ic:"alarm",tt:"公海回收预警",desc:["客户","「恒星贸易」","3 天后自动回收，请及时跟进"],click:"「恒星贸易」",
+   brief:[["客户名称","恒星贸易"],["进入公海","2026-11-20"],["距回收","3 天"],["负责人","天宝"]],
+   dd:"10 分钟前",link:"b-03-01",unread:true},
+  {ic:"check-circle",tt:"审批提醒",desc:["员工","李雷","提交的 AI token 申请待你处理"],click:"李雷",
+   brief:[["申请人","李雷"],["申请类型","AI token 额度"],["申请额度","500 积分"],["提交时间","今天 08:45"]],
+   dd:"1 小时前",link:"a-04",unread:false},
 ];
-function renderBells(){document.getElementById("bellList").innerHTML=BELLS.map(b=>`<div class="bell-item" data-id="${b.link}"><span class="ic">${svgIc(b.ic)}</span><div><div class="tt">${b.tt}</div><div class="dd">${b.dd}</div></div></div>`).join("");}
+const NOTICES=[
+  {tt:"关于 CRM 系统升级至 V2.3 的通知",dd:"2026-12-01",body:"本次升级新增 AI 智能体、SLA 控制台与离职继承功能，详情请联系管理员。"},
+  {tt:"12 月销售目标与激励方案",dd:"2026-11-25",body:"12 月目标已下发，请在目标业绩页查看个人指标。"},
+];
+function renderBells(menu){
+  const m=menu||"msg";
+  const el=document.getElementById("bellList"); if(!el)return;
+  const menuHtml=`<div class="msg-menus"><div class="msg-menus-title">通知</div>
+    <div class="msg-menu-item ${m==='msg'?'on':''}" data-msgmenu="msg">${svgIc('bell')}<span>消息提醒</span><em class="msg-badge">${BELLS.filter(b=>b.unread).length}</em></div>
+    <div class="msg-menu-item ${m==='notice'?'on':''}" data-msgmenu="notice">${svgIc('file-text')}<span>公告</span></div></div>`;
+  let bodyHtml="";
+  if(m==='notice'){
+    bodyHtml=`<div class="msg-main"><div class="msg-hd"><span class="msg-filter">全部</span><span class="msg-show">显示:</span>
+      <button class="msg-btn on" data-msgfilter="all">全部</button><button class="msg-btn" data-msgfilter="unread">未读</button>
+      <span class="msg-more">···</span></div><div class="msg-total">共<span>${NOTICES.length}</span>条</div>
+      <div class="msg-list">${NOTICES.map(n=>`<div class="msg-cell" data-id="a-01"><div class="msg-cell-hd">${svgIc('announcement')}</div>
+        <div class="msg-cell-bd"><div class="msg-cell-title">${n.tt}</div><div class="msg-cell-des">${n.body}</div></div>
+        <div class="msg-cell-ft"><div>${n.dd}</div><button class="msg-del">删除</button></div></div>`).join("")}</div></div>`;
+  }else{
+    const list=BELLS;
+    bodyHtml=`<div class="msg-main"><div class="msg-hd"><span class="msg-filter">全部</span><span class="msg-show">显示:</span>
+      <button class="msg-btn on" data-msgfilter="all">全部</button><button class="msg-btn" data-msgfilter="unread">未读</button><button class="msg-btn" data-msgfilter="read">已读</button>
+      <span class="msg-more">···</span></div><div class="msg-total">共<span>${list.length}</span>条</div>
+      <div class="msg-list">${list.map(b=>`<div class="msg-cell ${b.unread?'unread':''}" data-id="${b.link}">
+        <div class="msg-cell-hd">${svgIc(b.ic)}</div>
+        <div class="msg-cell-bd"><div class="msg-cell-title">${b.tt}</div>
+          <div class="msg-cell-des"><span>${b.desc[0]}</span><span class="msg-click">${b.desc[1]}</span><span>${b.desc[2]}</span></div>
+          <div class="msg-brief">${b.brief.map(x=>`<div class="msg-brief-cell"><span class="msg-brief-label">${x[0]}</span><span class="msg-brief-value">${x[1]}</span></div>`).join("")}</div></div>
+        <div class="msg-cell-ft"><div>${b.dd}</div><button class="msg-read ${b.unread?'is-unread':''}" title="标记已读"></button><button class="msg-del">删除</button></div></div>`).join("")}</div></div>`;
+  }
+  el.innerHTML=`<div class="messages">${menuHtml}${bodyHtml}</div>`;
+}
 
 /* ============ 事件绑定 ============ */
 /* 需求7：两个"..."改为鼠标移入展开下拉、移出收起（事件委托，覆盖动态节点） */
@@ -420,7 +460,15 @@ document.addEventListener("click",function(e){
   if(!e.target.closest("#stylePanel")&&!e.target.closest("#avatarMenu")&&!e.target.closest("#avatarBtn")){document.getElementById("avatarMenu").classList.remove("show");document.getElementById("stylePanel").classList.remove("show");}
   if(e.target.id==="mask"){hideFloats();return;}
   if(e.target.closest("[data-close]")){hideFloats();return;}
-  const bellItem=e.target.closest(".bell-item");if(bellItem){hideFloats();openPage(bellItem.dataset.id);return;}
+  // 消息中心：左侧菜单切换
+  const msgMenu=e.target.closest(".msg-menu-item");
+  if(msgMenu){renderBells(msgMenu.dataset.msgmenu);return;}
+  // 消息中心：未读/已读筛选
+  const msgBtn=e.target.closest(".msg-btn");
+  if(msgBtn){msgBtn.parentElement.querySelectorAll(".msg-btn").forEach(b=>b.classList.remove("on"));msgBtn.classList.add("on");return;}
+  // 消息中心：点击消息卡片跳转
+  const msgCell=e.target.closest(".msg-cell");
+  if(msgCell){if(e.target.closest(".msg-del"))return;hideFloats();openPage(msgCell.dataset.id);return;}
   // 个性化控件
   const sw=e.target.closest(".swatch");if(sw){cfg.theme=sw.dataset.v;applyCfg();return;}
   const segBtn=e.target.closest(".seg button");

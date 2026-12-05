@@ -94,11 +94,29 @@ svg.ic{width:16px;height:16px;flex:0 0 auto;vertical-align:-3px;display:inline-b
 .line-chart{height:120px;position:relative}
 .line-chart svg{width:100%;height:100%}
 .line-chart line{stroke:#f0f0f0;stroke-width:1}
+/* 客户看板折线微动效：描边生长 + 端点呼吸 */
+.wb-line{stroke-dasharray:1200;stroke-dashoffset:1200;animation:wbLineIn 1.6s ease-out forwards}
+@keyframes wbLineIn{to{stroke-dashoffset:0}}
+.wb-dot{animation:wbDotPulse 2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes wbDotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.6)}}
 .chart-axis{position:absolute;left:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;color:#bfbfbf}
 .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border-top:1px solid #f0f0f0;padding-top:10px;margin-top:6px}
 .kpi span{display:block;font-size:11px;color:#8c8c8c}
 .kpi b{display:block;font-size:14px;color:#1f1f1f}
 .wb-g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* 销售漏斗图：梯形分段从上到下收窄，hover 高亮 */
+.funnel-chart{padding:4px 0}
+.funnel-chart svg{width:100%;height:200px}
+.wb-funnel-seg{transition:opacity .2s,transform .2s;transform-origin:center;transform-box:fill-box;cursor:pointer}
+.wb-funnel-seg:hover{opacity:1;transform:scale(1.03)}
+.wb-funnel-t{fill:#fff;font-size:11px;text-anchor:middle;dominant-baseline:middle;pointer-events:none;font-weight:500}
+.funnel-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:11px;color:#8c8c8c}
+.funnel-legend span{display:inline-flex;align-items:center;gap:4px}
+.funnel-legend i{width:8px;height:8px;border-radius:2px;background:var(--primary)}
+.funnel-legend span:nth-child(2) i{background:#5ad8a6}
+.funnel-legend span:nth-child(3) i{background:#f6bd16}
+.funnel-legend span:nth-child(4) i{background:#f0844a}
+.funnel-legend span:nth-child(5) i{background:#945fb9}
 .funnel-tbl{font-size:11px}
 .ft-head,.ft-row{display:grid;grid-template-columns:1fr 70px 90px;padding:5px 0;border-bottom:1px solid #f5f5f5}
 .ft-head{color:#8c8c8c;background:#fafafa}
@@ -967,3 +985,50 @@ body.pg{ padding:var(--page-pad) }
 .sd-360-t{font-size:13px;font-weight:600;margin-bottom:8px;color:var(--primary)}
 .sd-360-b{font-size:12px;color:var(--text-2);line-height:1.7}
 .sd-foot{display:flex;gap:10px;padding:12px 20px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:8px;margin-top:14px}
+
+
+/* ============ 自定义字段编辑器（72crm 1:1） ============ */
+.cf-wrap{position:relative}
+.cf-listview{padding:0}
+.cf-list-head{font-size:15px;font-weight:600;color:var(--text-1);margin-bottom:6px}
+.cf-tip{font-size:12px;color:var(--text-3);margin-bottom:10px}
+.field-editor{display:none;position:absolute;inset:0;background:var(--bg-page);z-index:20;grid-template-columns:280px minmax(0,1fr) 280px;gap:0;border:1px solid var(--border-light)}
+.field-editor.on{display:grid}
+.fe-left,.fe-right{background:var(--bg-card);border-right:1px solid var(--border-light);overflow:auto;display:flex;flex-direction:column}
+.fe-right{border-right:none;border-left:1px solid var(--border-light)}
+.fe-lib-title,.fe-prop-title{padding:12px 14px;font-size:14px;font-weight:600;color:var(--text-1);border-bottom:1px solid var(--border-light);flex-shrink:0}
+.fe-lib-search{padding:8px 10px;border-bottom:1px solid var(--border-light)}
+.fe-lib-search .input{width:100%;height:30px;font-size:12px}
+.fe-lib-list{padding:6px 0;overflow:auto;flex:1}
+.fe-lib-item{padding:7px 14px;font-size:12px;color:var(--text-2);cursor:grab;display:flex;align-items:center;gap:6px}
+.fe-lib-item:before{content:"";width:14px;height:14px;border:1px solid var(--border);border-radius:3px;flex-shrink:0}
+.fe-lib-item:hover{background:var(--primary-bg);color:var(--primary)}
+.fe-center{min-width:0;display:flex;flex-direction:column;background:var(--bg-page)}
+.fe-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--bg-card);border-bottom:1px solid var(--border-light);flex-shrink:0}
+.fe-title{font-size:14px;font-weight:600;color:var(--text-1)}
+.fe-acts{display:flex;gap:8px}
+.fe-canvas{flex:1;overflow:auto;padding:14px}
+.fe-form{background:var(--bg-card);border:1px solid var(--border-light);padding:12px;display:flex;flex-wrap:wrap;gap:4px 0}
+.fi-item{position:relative;padding:8px 12px;box-sizing:border-box}
+.fi-item.activate{outline:1px solid var(--primary);outline-offset:-1px;background:var(--primary-bg)}
+.fi-title{font-size:12px;color:var(--text-1);margin-bottom:5px;font-weight:500}
+.fi-title .required{color:#f56c6c;margin-right:2px}
+.fi-body{min-height:30px}
+.fi-ctrl .input,.fi-ctrl .select-box{height:30px;line-height:30px;width:100%;font-size:12px;border:1px solid var(--border);border-radius:3px;background:var(--bg-card);padding:0 8px;color:var(--text-3)}
+.fi-ctrl .select-box{display:flex;align-items:center;justify-content:space-between}
+.fi-ctrl .select-box svg.ic{width:12px;height:12px}
+.fi-ops{position:absolute;right:2px;top:2px;display:none;gap:4px;background:var(--bg-card);padding:2px 4px;border:1px solid var(--border-light);border-radius:3px}
+.fi-item:hover .fi-ops{display:flex}
+.fi-op{font-size:11px;color:var(--primary);cursor:pointer;padding:1px 3px}
+.fi-op svg.ic{width:12px;height:12px}
+.fe-prop-body{padding:12px 14px;overflow:auto;flex:1}
+.fe-pItem{margin-bottom:16px}
+.fe-pLabel{font-size:12px;color:var(--text-1);font-weight:500;margin-bottom:6px}
+.fe-pLabel .req{color:#f56c6c;margin-right:2px}
+.fe-pItem .input,.fe-pItem .select,.fe-pItem .textarea{width:100%;font-size:12px}
+.fe-pItem .textarea{resize:none;padding:6px 8px;border:1px solid var(--border);border-radius:3px;background:var(--bg-card);color:var(--text-1)}
+.fe-tip{font-size:11px;color:var(--text-3);margin-top:4px}
+.fe-radio{display:flex;border:1px solid var(--border);border-radius:3px;overflow:hidden}
+.fe-radio span{flex:1;text-align:center;padding:5px 0;font-size:12px;color:var(--text-2);cursor:pointer;border-right:1px solid var(--border)}
+.fe-radio span:last-child{border-right:none}
+.fe-radio span.on{background:var(--primary);color:#fff}

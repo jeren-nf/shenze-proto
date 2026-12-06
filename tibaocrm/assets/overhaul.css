@@ -1092,8 +1092,24 @@ body.pg{ padding:var(--page-pad) }
 .bf-w-logo{background:#fff;overflow:hidden}
 .bf-w-logo .tibao-mascot-img{width:50px;height:50px}
 
-/* 欢迎页：机器人动画（透明底，无白底蓝边） */
-.bot-empty-logo{width:120px;height:180px;border-radius:0;background:transparent;box-shadow:none;margin-bottom:18px}
-.bot-empty-logo .tibao-mascot-img{width:120px;height:180px}
-.bf-w-logo{width:96px;height:144px;border-radius:0;background:transparent;box-shadow:none;margin:0 auto 8px}
-.bf-w-logo .tibao-mascot-img{width:96px;height:144px}
+/* ===== TiBAO 机器人：CSS 雪碧图循环动画（不依赖 APNG 支持） ===== */
+.tibao-mascot-anim{
+  --fw:64px;
+  display:block;flex:0 0 auto;width:var(--fw);height:calc(var(--fw) * 1.5);
+  background-image:url(../assets/tibao-mascot-sprite.png?v=20261207);
+  background-repeat:no-repeat;background-size:calc(var(--fw) * 60) 100%;
+  background-position-x:0;
+  animation:tibaoMascotPlay 5s steps(60) infinite;
+  -webkit-animation:tibaoMascotPlay 5s steps(60) infinite;
+}
+@keyframes tibaoMascotPlay{from{background-position-x:0}to{background-position-x:calc(var(--fw) * -60)}}
+@-webkit-keyframes tibaoMascotPlay{from{background-position-x:0}to{background-position-x:calc(var(--fw) * -60)}}
+
+/* 悬浮球：透明底、无边框 */
+.ai-fab .tibao-mascot-anim{--fw:64px}
+/* 欢迎页：透明底，无白底蓝边 */
+.bot-empty-logo{width:120px;height:180px;border-radius:0;background:transparent;box-shadow:none;overflow:visible;animation:none;margin-bottom:18px}
+.bot-empty-logo .tibao-mascot-anim{--fw:120px}
+.bf-w-logo{width:96px;height:144px;border-radius:0;background:transparent;box-shadow:none;overflow:visible;margin:0 auto 8px}
+.bf-w-logo .tibao-mascot-anim{--fw:96px}
+@media (prefers-reduced-motion:reduce){.tibao-mascot-anim{animation:none;-webkit-animation:none}}

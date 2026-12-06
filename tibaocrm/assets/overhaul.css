@@ -1079,3 +1079,15 @@ body.pg{ padding:var(--page-pad) }
 .od-feed-detail{font-size:12px;color:var(--text-3);margin-top:5px}
 .od-feed-time{font-size:11px;color:var(--text-3);margin-top:4px}
 .od-feed-more{text-align:center;color:var(--text-3);font-size:11px;padding:12px}
+
+/* ===== TiBAO 机器人吉祥物：全站 AI 助手统一图标 ===== */
+.tibao-mascot-img{display:block;object-fit:contain;flex:0 0 auto}
+.ca-chat-logo{background:#fff;overflow:hidden}
+.ca-chat-logo .tibao-mascot-img{width:28px;height:28px}
+.bot-empty-logo{background:#fff;overflow:hidden}
+.bot-empty-logo .tibao-mascot-img{width:62px;height:62px}
+.bot-foot-tip .tibao-mascot-img{width:15px;height:15px}
+.ai-inline-avatar{background:#fff;overflow:visible}
+.ai-inline-avatar .tibao-mascot-img{width:22px;height:22px}
+.bf-w-logo{background:#fff;overflow:hidden}
+.bf-w-logo .tibao-mascot-img{width:50px;height:50px}

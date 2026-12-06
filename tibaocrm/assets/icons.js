@@ -139,6 +139,10 @@ const EMOJI={
 };
 function svg(name,cls){
   cls=cls||"ic";
+  if(name==="robot"){
+    var base=location.pathname.indexOf('/pages/')>=0?'../assets/':'assets/';
+    return '<img class="tibao-mascot-img" src="'+base+'tibao-mascot.png?v=20261206" alt="TiBAO AI 助手">';
+  }
   return '<svg class="'+cls+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[name]||P.dot)+'</svg>';
 }
 function iconify(s){

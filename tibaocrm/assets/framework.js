@@ -179,7 +179,7 @@ function toast(msg){ // 前置声明，addTab 中 15 个上限提示用到
 }
 
 // 版本参数：避免本地预览时 iframe 命中旧页面缓存
-const BUILD_VER="20261207";
+const BUILD_VER="20261207b";
 function pageURL(f){return "pages/"+f+"?v="+BUILD_VER+"&t="+(cfg.theme||"blue")+"&fs="+(cfg.fontSize||"standard");}
 view.addEventListener("load",syncFrameTheme);
 function openPage(id){

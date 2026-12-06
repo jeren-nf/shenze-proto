@@ -1096,7 +1096,7 @@ body.pg{ padding:var(--page-pad) }
 .tibao-mascot-anim{
   --fw:64px;
   display:block;flex:0 0 auto;width:var(--fw);height:calc(var(--fw) * 1.5);
-  background-image:url(../assets/tibao-mascot-sprite.png?v=20261207);
+  background-image:url(../assets/tibao-mascot-sprite.png?v=20261207b);
   background-repeat:no-repeat;background-size:calc(var(--fw) * 60) 100%;
   background-position-x:0;
   animation:tibaoMascotPlay 5s steps(60) infinite;

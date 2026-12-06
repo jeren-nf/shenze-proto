@@ -1091,3 +1091,9 @@ body.pg{ padding:var(--page-pad) }
 .ai-inline-avatar .tibao-mascot-img{width:22px;height:22px}
 .bf-w-logo{background:#fff;overflow:hidden}
 .bf-w-logo .tibao-mascot-img{width:50px;height:50px}
+
+/* 欢迎页：机器人动画（透明底，无白底蓝边） */
+.bot-empty-logo{width:120px;height:180px;border-radius:0;background:transparent;box-shadow:none;margin-bottom:18px}
+.bot-empty-logo .tibao-mascot-img{width:120px;height:180px}
+.bf-w-logo{width:96px;height:144px;border-radius:0;background:transparent;box-shadow:none;margin:0 auto 8px}
+.bf-w-logo .tibao-mascot-img{width:96px;height:144px}

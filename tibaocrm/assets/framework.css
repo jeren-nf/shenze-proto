@@ -130,12 +130,12 @@ html[data-win="multi"] #tabbar{display:flex}
 .lo-desc{font-size:13px;color:var(--text-3);margin-bottom:24px}
 
 /* ===== AI 助手悬浮球（右侧垂直居中） ===== */
-.ai-fab{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:850;width:56px;height:56px;border-radius:50%;
-  border:2px solid var(--primary);background:#fff;color:#fff;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(22,119,255,.24);transition:.18s}
-.ai-fab:hover{transform:translateY(-50%) scale(1.07);box-shadow:0 8px 24px rgba(0,82,204,.4)}
+.ai-fab{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:850;width:64px;height:64px;border-radius:50%;
+  border:none;background:transparent;color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 6px 12px rgba(0,0,0,.2));transition:.18s}
+.ai-fab:hover{transform:translateY(-50%) scale(1.07);filter:drop-shadow(0 8px 18px rgba(0,0,0,.28))}
 .ai-fab .ic{width:24px;height:24px}
-.ai-fab .tibao-mascot-img{width:46px;height:46px}
+.ai-fab .tibao-mascot-img{width:64px;height:64px}
 .ai-fab .fab-label{position:absolute;right:62px;top:50%;transform:translateY(-50%);white-space:nowrap;
   background:#172b4d;color:#fff;font-size:12px;padding:5px 9px;border-radius:4px;opacity:0;pointer-events:none;transition:.18s}
 .ai-fab:hover .fab-label{opacity:1}

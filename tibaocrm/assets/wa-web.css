@@ -1,24 +1,10 @@
-/* 即刻沟通 · WhatsApp Web 风格四栏布局（视觉沿用 demo 主题令牌）
+/* 即刻沟通 · WhatsApp Web 风格布局（视觉沿用 demo 主题令牌）
+   导航入口由全局左侧菜单「即刻沟通」承担，本页不含页面内导航条
    依赖 theme.css 的 --primary 等变量；主题切换自动跟随 */
 .wa-app{display:flex;height:calc(100vh - 96px);min-height:560px;background:var(--bg-card);
   border:1px solid var(--border-light);border-radius:var(--radius-lg);overflow:hidden;font-size:var(--fs-base)}
 
-/* ① 最左导航条 */
-.wa-rail{width:62px;flex-shrink:0;background:#f7f8fa;border-right:1px solid var(--border-light);
-  display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:6px}
-.wa-rail-avatar{width:38px;height:38px;border-radius:50%;background:var(--primary-bg);color:var(--primary);
-  display:flex;align-items:center;justify-content:center;font-weight:600;margin-bottom:12px;cursor:pointer}
-.wa-rail-item{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  color:var(--text-2);cursor:pointer;position:relative;transition:.15s}
-.wa-rail-item:hover{background:#eef0f3}
-.wa-rail-item.on{background:var(--primary-bg);color:var(--primary)}
-.wa-rail-item .ic{width:22px;height:22px}
-.wa-rail-item .dot{position:absolute;top:3px;right:3px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;
-  background:var(--error);color:#fff;font-size:10px;line-height:16px;text-align:center;font-weight:600}
-.wa-rail-spacer{flex:1}
-.wa-rail-item.sm .ic{width:19px;height:19px}
-
-/* ② 会话列表栏 */
+/* 会话列表栏 */
 .wa-list{width:330px;flex-shrink:0;border-right:1px solid var(--border-light);display:flex;flex-direction:column;min-height:0}
 .wa-list-head{padding:14px 16px 10px;border-bottom:1px solid var(--border-light)}
 .wa-list-title-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}

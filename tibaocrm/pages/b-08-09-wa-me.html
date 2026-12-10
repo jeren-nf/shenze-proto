@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的 · TiBAO CRM</title>
+<script>(function(){try{var m=new URLSearchParams(location.search);var t=m.get('t');if(t&&t!=='blue')document.documentElement.setAttribute('data-theme',t);var f=m.get('fs');if(f&&f!=='standard')document.documentElement.setAttribute('data-fontsize',f);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/theme.css?v=20261210b">
+<link rel="stylesheet" href="../assets/overhaul.css?v=20261210b">
+<link rel="stylesheet" href="../assets/wa-web.css?v=20261210b">
+<style>
+.wa-me-wrap{display:flex;gap:16px;height:100%;min-height:0}
+.wa-me-main{flex:1;min-width:0;overflow:auto;padding-right:4px}
+.wa-me-side{width:300px;flex-shrink:0;border-left:1px solid var(--border-light);padding-left:16px;overflow:auto}
+.me-profile{background:var(--bg-card);border:1px solid var(--border-light);border-radius:12px;padding:22px;display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.me-profile .wa-av{width:82px;height:82px;font-size:28px;flex-shrink:0}
+.me-profile .info{flex:1;min-width:0}
+.me-profile .info h2{font-size:19px;margin:0 0 4px}
+.me-profile .info .sub{font-size:13px;color:var(--text-3);margin-bottom:10px}
+.me-profile .info .tags{display:flex;gap:8px;flex-wrap:wrap}
+.me-card{background:var(--bg-card);border:1px solid var(--border-light);border-radius:12px;padding:16px;margin-bottom:14px}
+.me-card h4{font-size:13px;color:var(--text-3);font-weight:600;margin:0 0 12px;letter-spacing:.3px}
+.me-kv{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:9px 0;border-bottom:1px solid var(--border-light)}
+.me-kv:last-child{border-bottom:none}
+.me-kv span{color:var(--text-2)}
+.me-kv b{font-weight:500}
+.me-kv .val{display:flex;align-items:center;gap:8px}
+.me-link{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid var(--border-light);border-radius:8px;margin-bottom:8px;cursor:pointer;transition:.15s}
+.me-link:hover{border-color:var(--primary);background:var(--primary-bg)}
+.me-link .ic{width:19px;height:19px;color:var(--primary);flex-shrink:0}
+.me-link .t{flex:1;font-size:13px}
+.me-link .t small{display:block;color:var(--text-3);font-size:11px;margin-top:2px}
+.me-link .arrow{color:var(--text-3)}
+.toggle{position:relative;width:38px;height:21px;background:#c9ced6;border-radius:12px;cursor:pointer;transition:.2s;flex-shrink:0}
+.toggle::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s}
+.toggle.on{background:var(--primary)}
+.toggle.on::after{left:19px}
+.side-sec{margin-bottom:18px}
+.side-sec h4{font-size:12px;color:var(--text-3);font-weight:600;margin-bottom:10px;letter-spacing:.3px}
+.stat-row{display:flex;gap:8px;margin-bottom:8px}
+.stat-row .box{flex:1;background:var(--bg-card);border:1px solid var(--border-light);border-radius:8px;padding:10px;text-align:center}
+.stat-row .box b{font-size:17px;color:var(--primary);display:block}
+.stat-row .box span{font-size:10.5px;color:var(--text-3)}
+.side-ai{background:linear-gradient(135deg,var(--primary-bg),#fff);border:1px solid var(--primary-bg);border-radius:10px;padding:13px;cursor:pointer}
+.side-ai:hover{border-color:var(--primary)}
+.side-ai .t{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--primary);margin-bottom:6px}
+.side-ai .t .ic{width:18px;height:18px}
+.side-ai p{font-size:12px;color:var(--text-2);line-height:1.65;margin:0}
+</style>
+</head>
+<body class="pg">
+<div class="page-head">
+  <div class="page-title">即刻沟通 · 我的</div>
+  <div class="flex"><span class="muted">账号资料、通知隐私与消息偏好设置</span></div>
+</div>
+<div class="pg-body" style="padding:16px;height:calc(100vh - 96px)">
+<div class="wa-me-wrap">
+
+  <div class="wa-me-main">
+    <div class="me-profile">
+      <div class="wa-av a1">销</div>
+      <div class="info">
+        <h2>销售一号</h2>
+        <div class="sub">+86 138 0000 1234 · 销售部 · 外贸一组</div>
+        <div class="tags"><span class="tag green">在线</span><span class="tag blue">WhatsApp 已绑定</span><span class="tag">CRM 已关联</span></div>
+      </div>
+      <button class="btn" data-toast="已打开资料编辑">编辑资料</button>
+    </div>
+
+    <div class="me-card">
+      <h4>账号与绑定</h4>
+      <div class="me-kv"><span>账号状态</span><div class="val"><span class="tag green">已激活</span></div></div>
+      <div class="me-kv"><span>WhatsApp 号码</span><div class="val"><b>+86 138 0000 1234</b><button class="btn link" data-toast="已打开换绑流程">换绑</button></div></div>
+      <div class="me-kv"><span>扫码登录设备</span><div class="val"><b>2 台</b><button class="btn link" data-toast="已打开设备管理">管理</button></div></div>
+      <div class="me-kv"><span>消息同步</span><div class="val"><span>最近同步 今天 12:30</span><div class="toggle on" data-toast="消息同步已开启"></div></div></div>
+    </div>
+
+    <div class="me-card">
+      <h4>通知与隐私</h4>
+      <div class="me-kv"><span>消息通知</span><div class="val"><div class="toggle on" data-toast="消息通知已开启"></div></div></div>
+      <div class="me-kv"><span>SLA 超时提醒</span><div class="val"><div class="toggle on" data-toast="SLA 提醒已开启"></div></div></div>
+      <div class="me-kv"><span>已读回执</span><div class="val"><div class="toggle on" data-toast="已读回执已开启"></div></div></div>
+      <div class="me-kv"><span>自动翻译消息</span><div class="val"><div class="toggle" data-toast="自动翻译已关闭"></div></div></div>
+      <div class="me-kv"><span>最后上线时间可见</span><div class="val"><div class="toggle" data-toast="最后上线时间已隐藏"></div></div></div>
+    </div>
+
+    <div class="me-card">
+      <h4>快捷入口</h4>
+      <div class="me-link" data-link="b-08-05"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><div class="t">我的好友<small>128 位联系人 · 92 位已关联 CRM</small></div><span class="arrow">›</span></div>
+      <div class="me-link" data-link="b-08-01"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 18h6"/></svg><div class="t">账号与扫码<small>管理绑定设备与登录二维码</small></div><span class="arrow">›</span></div>
+      <div class="me-link" data-link="b-00-profile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><div class="t">CRM 个人信息<small>查看完整员工档案</small></div><span class="arrow">›</span></div>
+    </div>
+  </div>
+
+  <div class="wa-me-side">
+    <div class="side-sec">
+      <h4>本月沟通数据</h4>
+      <div class="stat-row"><div class="box"><b>286</b><span>对话</span></div><div class="box"><b>1,420</b><span>消息</span></div></div>
+      <div class="stat-row"><div class="box"><b>42</b><span>通话</span></div><div class="box"><b>98%</b><span>首响达成</span></div></div>
+    </div>
+    <div class="side-ai" data-ai-entry="me">
+      <div class="t"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a6 6 0 0 0-6 6c0 2.2 1.2 3.5 2 4.5.5.7.8 1.3.8 2.5h6.4c0-1.2.3-1.8.8-2.5.8-1 2-2.3 2-4.5a6 6 0 0 0-6-6z"/><path d="M9.5 20h5M10 17.5h4"/></svg>我的沟通助手</div>
+      <p>本月首响达成率 98%，位列团队第 2。有 6 个待跟进客户超过 24 小时未回复。</p>
+    </div>
+    <div class="side-sec" style="margin-top:18px">
+      <h4>安全</h4>
+      <div class="me-link" data-toast="已打开修改密码" style="margin-bottom:8px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div class="t">修改密码</div><span class="arrow">›</span></div>
+      <div class="me-link" data-toast="已打开登录记录"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg><div class="t">登录记录</div><span class="arrow">›</span></div>
+    </div>
+  </div>
+
+</div>
+</div>
+<script src="../assets/page.js?v=20261210b"></script>
+</body></html>

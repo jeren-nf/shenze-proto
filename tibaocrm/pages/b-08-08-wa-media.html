@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>影音内容 · TiBAO CRM</title>
+<script>(function(){try{var m=new URLSearchParams(location.search);var t=m.get('t');if(t&&t!=='blue')document.documentElement.setAttribute('data-theme',t);var f=m.get('fs');if(f&&f!=='standard')document.documentElement.setAttribute('data-fontsize',f);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/theme.css?v=20261210b">
+<link rel="stylesheet" href="../assets/overhaul.css?v=20261210b">
+<link rel="stylesheet" href="../assets/wa-web.css?v=20261210b">
+<style>
+.wa-media-wrap{display:flex;gap:16px;height:100%;min-height:0}
+.wa-media-main{flex:1;min-width:0;overflow:auto;padding-right:4px}
+.wa-media-side{width:300px;flex-shrink:0;border-left:1px solid var(--border-light);padding-left:16px;overflow:auto}
+.media-bar{display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.media-bar .wa-chip{cursor:pointer}
+.media-bar .search{margin-left:auto;display:flex;align-items:center;gap:8px;background:#f0f2f5;border-radius:8px;padding:7px 12px;min-width:200px}
+.media-bar .search .ic{width:16px;height:16px;color:var(--text-3)}
+.media-bar .search input{border:none;background:none;outline:none;flex:1;font-size:13px;min-width:0}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.media-cell{border:1px solid var(--border-light);border-radius:10px;overflow:hidden;background:var(--bg-card);cursor:pointer;transition:.15s}
+.media-cell:hover{border-color:var(--primary);box-shadow:var(--shadow-card)}
+.media-cell .thumb{height:132px;display:flex;align-items:center;justify-content:center;position:relative;color:#fff;font-size:12px}
+.media-cell .thumb.img1{background:linear-gradient(135deg,#5b8def,#8ab0f5)}
+.media-cell .thumb.img2{background:linear-gradient(135deg,#4aa98a,#7fd0b5)}
+.media-cell .thumb.img3{background:linear-gradient(135deg,#e08a3c,#f0b478)}
+.media-cell .thumb.img4{background:linear-gradient(135deg,#8b6fd4,#b9a4e8)}
+.media-cell .thumb.vid{background:linear-gradient(135deg,#2b3a4a,#1a2430)}
+.media-cell .thumb .play{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;color:var(--primary)}
+.media-cell .thumb .play .ic{width:22px;height:22px}
+.media-cell .thumb .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:2px 6px;border-radius:4px}
+.media-cell .thumb .pdf{width:54px;height:62px;background:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--error);font-size:11px;font-weight:600}
+.media-cell .cap{padding:9px 11px}
+.media-cell .cap b{font-size:12.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.media-cell .cap span{font-size:11px;color:var(--text-3)}
+.media-cell .cap .from{margin-top:4px;color:var(--primary)}
+.side-sec{margin-bottom:18px}
+.side-sec h4{font-size:12px;color:var(--text-3);font-weight:600;margin-bottom:10px;letter-spacing:.3px}
+.side-sec .kv{display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--border-light)}
+.side-sec .kv span{color:var(--text-3)}
+.side-sec .kv b{font-weight:500;text-align:right}
+.side-ai{background:linear-gradient(135deg,var(--primary-bg),#fff);border:1px solid var(--primary-bg);border-radius:10px;padding:13px;cursor:pointer;margin-bottom:14px}
+.side-ai:hover{border-color:var(--primary)}
+.side-ai .t{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--primary);margin-bottom:6px}
+.side-ai .t .ic{width:18px;height:18px}
+.side-ai p{font-size:12px;color:var(--text-2);line-height:1.65;margin:0}
+.media-stat{display:flex;gap:8px;margin-bottom:16px}
+.media-stat .box{flex:1;background:var(--bg-card);border:1px solid var(--border-light);border-radius:10px;padding:12px;text-align:center}
+.media-stat .box b{font-size:20px;color:var(--primary);display:block}
+.media-stat .box span{font-size:11.5px;color:var(--text-3)}
+</style>
+</head>
+<body class="pg">
+<div class="page-head">
+  <div class="page-title">即刻沟通 · 影音内容</div>
+  <div class="flex"><span class="muted">汇聚全部会话的图片、视频与文档，AI 自动识别归类</span></div>
+</div>
+<div class="pg-body" style="padding:16px;height:calc(100vh - 96px)">
+<div class="wa-media-wrap">
+
+  <div class="wa-media-main">
+    <div class="media-stat">
+      <div class="box"><b>248</b><span>图片</span></div>
+      <div class="box"><b>36</b><span>视频</span></div>
+      <div class="box"><b>94</b><span>文档</span></div>
+      <div class="box"><b>12</b><span>本周新增</span></div>
+    </div>
+    <div class="media-bar">
+      <button class="wa-chip on">全部</button>
+      <button class="wa-chip">图片</button>
+      <button class="wa-chip">视频</button>
+      <button class="wa-chip">文档</button>
+      <button class="wa-chip">客户发送</button>
+      <button class="wa-chip">我发送的</button>
+      <div class="search"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input placeholder="搜索文件名 / 客户"></div>
+    </div>
+
+    <div class="media-grid">
+      <div class="media-cell" data-toast="已打开图片预览">
+        <div class="thumb img1"><span>展厅实拍</span></div>
+        <div class="cap"><b>展会_产品陈列.jpg</b><span>2.4 MB · 11-30</span><div class="from">来自 Sunrise - John</div></div>
+      </div>
+      <div class="media-cell" data-toast="已打开图片预览">
+        <div class="thumb img2"><span>产品细节</span></div>
+        <div class="cap"><b>A系列_细节图.png</b><span>1.1 MB · 11-28</span><div class="from">来自 我发送</div></div>
+      </div>
+      <div class="media-cell" data-toast="已播放视频">
+        <div class="thumb vid"><div class="play"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 5 11 7-11 7z"/></svg></div><span class="dur">02:34</span></div>
+        <div class="cap"><b>工厂生产线.mp4</b><span>18.6 MB · 11-27</span><div class="from">来自 ABC - Max</div></div>
+      </div>
+      <div class="media-cell" data-toast="已打开文档">
+        <div class="thumb img4"><div class="pdf">PDF</div></div>
+        <div class="cap"><b>报价单_Q4_德国.pdf</b><span>860 KB · 11-25</span><div class="from">来自 我发送</div></div>
+      </div>
+      <div class="media-cell" data-toast="已打开图片预览">
+        <div class="thumb img3"><span>包装样品</span></div>
+        <div class="cap"><b>包装样品_确认.jpg</b><span>980 KB · 11-22</span><div class="from">来自 恒星贸易 - 王芳</div></div>
+      </div>
+      <div class="media-cell" data-toast="已播放视频">
+        <div class="thumb vid"><div class="play"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 5 11 7-11 7z"/></svg></div><span class="dur">05:12</span></div>
+        <div class="cap"><b>客户验货视频.mp4</b><span>32.1 MB · 11-20</span><div class="from">来自 Ocean - David</div></div>
+      </div>
+      <div class="media-cell" data-toast="已打开文档">
+        <div class="thumb img1"><div class="pdf" style="color:#2563eb">XLS</div></div>
+        <div class="cap"><b>产品目录_2026.xlsx</b><span>420 KB · 11-18</span><div class="from">来自 我发送</div></div>
+      </div>
+      <div class="media-cell" data-toast="已打开图片预览">
+        <div class="thumb img2"><span>认证证书</span></div>
+        <div class="cap"><b>CE认证_证书.jpg</b><span>1.8 MB · 11-15</span><div class="from">来自 Müller - Anna</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wa-media-side">
+    <div class="side-ai" data-ai-entry="media">
+      <div class="t"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a6 6 0 0 0-6 6c0 2.2 1.2 3.5 2 4.5.5.7.8 1.3.8 2.5h6.4c0-1.2.3-1.8.8-2.5.8-1 2-2.3 2-4.5a6 6 0 0 0-6-6z"/><path d="M9.5 20h5M10 17.5h4"/></svg>AI 内容识别</div>
+      <p>已自动识别 378 个文件：报价单 42 份、产品图 186 张、认证证书 18 份，并关联至对应客户。</p>
+    </div>
+    <div class="side-sec">
+      <h4>文件详情</h4>
+      <div class="kv"><span>文件名</span><b>展会_产品陈列.jpg</b></div>
+      <div class="kv"><span>类型 / 大小</span><b>JPG · 2.4 MB</b></div>
+      <div class="kv"><span>来源会话</span><b>Sunrise - John</b></div>
+      <div class="kv"><span>发送时间</span><b>11-30 16:42</b></div>
+      <div class="kv"><span>AI 识别</span><b>产品展会现场</b></div>
+    </div>
+    <div class="side-sec">
+      <h4>快捷操作</h4>
+      <button class="btn" style="width:100%;justify-content:flex-start;margin-bottom:8px" data-toast="已下载文件">下载</button>
+      <button class="btn" style="width:100%;justify-content:flex-start;margin-bottom:8px" data-link="b-08-03">跳转到会话</button>
+      <button class="btn" style="width:100%;justify-content:flex-start" data-toast="已存为产品素材">存为素材</button>
+    </div>
+    <div class="side-sec">
+      <h4>存储</h4>
+      <div class="kv"><span>已使用</span><b>2.6 GB / 10 GB</b></div>
+      <div class="kv"><span>本月新增</span><b>128 MB</b></div>
+    </div>
+  </div>
+
+</div>
+</div>
+<script src="../assets/page.js?v=20261210b"></script>
+</body></html>

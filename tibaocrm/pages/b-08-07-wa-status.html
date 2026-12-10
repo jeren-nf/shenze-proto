@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>动态 · TiBAO CRM</title>
+<script>(function(){try{var m=new URLSearchParams(location.search);var t=m.get('t');if(t&&t!=='blue')document.documentElement.setAttribute('data-theme',t);var f=m.get('fs');if(f&&f!=='standard')document.documentElement.setAttribute('data-fontsize',f);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/theme.css?v=20261210b">
+<link rel="stylesheet" href="../assets/overhaul.css?v=20261210b">
+<link rel="stylesheet" href="../assets/wa-web.css?v=20261210b">
+<style>
+.wa-status-wrap{display:flex;gap:16px;height:100%;min-height:0}
+.wa-status-main{flex:1;min-width:0;overflow:auto;padding-right:4px}
+.wa-status-side{width:300px;flex-shrink:0;border-left:1px solid var(--border-light);padding-left:16px;overflow:auto}
+.st-composer{background:var(--bg-card);border:1px solid var(--border-light);border-radius:12px;padding:16px;margin-bottom:16px}
+.st-composer .row{display:flex;gap:12px;align-items:flex-start}
+.st-composer textarea{flex:1;min-height:62px;resize:vertical;border:1px solid var(--border-light);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--text);outline:none;font-family:inherit}
+.st-composer textarea:focus{border-color:var(--primary)}
+.st-composer .tools{display:flex;align-items:center;gap:6px;margin-top:10px}
+.st-composer .scope{margin-left:auto;font-size:12px;color:var(--text-3)}
+.st-card{background:var(--bg-card);border:1px solid var(--border-light);border-radius:12px;padding:16px;margin-bottom:14px}
+.st-card .hd{display:flex;gap:11px;align-items:center;margin-bottom:12px}
+.st-card .hd .wa-av{width:42px;height:42px;font-size:13px}
+.st-card .hd .who{flex:1;min-width:0}
+.st-card .hd .who b{font-size:14px;display:block}
+.st-card .hd .who span{font-size:11.5px;color:var(--text-3)}
+.st-card .body{font-size:13.5px;line-height:1.7;color:var(--text);margin-bottom:10px}
+.st-card .media{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.st-card .media .ph{height:150px;border-radius:8px;background:linear-gradient(135deg,var(--primary-bg),#eef2f7);border:1px solid var(--border-light);display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:12px;min-width:150px;flex:1}
+.st-card .media .ph.wide{flex:2}
+.st-card .acts{display:flex;gap:18px;border-top:1px solid var(--border-light);padding-top:10px}
+.st-card .acts span{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--text-2);cursor:pointer}
+.st-card .acts span:hover{color:var(--primary)}
+.st-card .acts .ic{width:16px;height:16px}
+.st-card .cmt{margin-top:10px;background:var(--bg-page);border-radius:8px;padding:8px 11px;font-size:12px;color:var(--text-2);line-height:1.6}
+.st-card .cmt b{color:var(--primary)}
+.st-ai{background:linear-gradient(135deg,var(--primary-bg),#fff);border:1px solid var(--primary-bg);border-radius:10px;padding:13px;margin-bottom:14px;cursor:pointer}
+.st-ai:hover{border-color:var(--primary)}
+.st-ai .t{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--primary);margin-bottom:6px}
+.st-ai .t .ic{width:18px;height:18px}
+.st-ai p{font-size:12px;color:var(--text-2);line-height:1.65;margin:0}
+.side-sec{margin-bottom:18px}
+.side-sec h4{font-size:12px;color:var(--text-3);font-weight:600;margin-bottom:10px;letter-spacing:.3px}
+.side-item{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--border-light);border-radius:8px;margin-bottom:8px;cursor:pointer}
+.side-item:hover{border-color:var(--primary);background:var(--primary-bg)}
+.side-item .wa-av{width:34px;height:34px;font-size:12px}
+.side-item .info{flex:1;min-width:0}
+.side-item .info b{font-size:12.5px;display:block}
+.side-item .info span{font-size:11px;color:var(--text-3)}
+.side-item .tag{flex-shrink:0}
+</style>
+</head>
+<body class="pg">
+<div class="page-head">
+  <div class="page-title">即刻沟通 · 动态</div>
+  <div class="flex"><span class="muted">查看客户与联系人动态，AI 自动提炼跟进线索</span></div>
+</div>
+<div class="pg-body" style="padding:16px;height:calc(100vh - 96px)">
+<div class="wa-status-wrap">
+
+  <div class="wa-status-main">
+    <!-- 发布动态 -->
+    <div class="st-composer">
+      <div class="row">
+        <div class="wa-av a1">销</div>
+        <textarea placeholder="分享产品更新、报价或行业动态…"></textarea>
+      </div>
+      <div class="tools">
+        <button class="wa-icon-btn" title="添加图片" data-toast="选择图片"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></button>
+        <button class="wa-icon-btn" title="添加视频" data-toast="选择视频"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></button>
+        <button class="wa-icon-btn" title="关联产品" data-toast="选择关联产品"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.6 13.4 12 22l-9-9V4h9z"/><circle cx="7.5" cy="7.5" r="1"/></svg></button>
+        <button class="btn primary sm" data-toast="动态已发布，客户可见" style="margin-left:6px">发布</button>
+        <span class="scope">可见范围：全部联系人 ⌄</span>
+      </div>
+    </div>
+
+    <!-- AI 动态洞察 -->
+    <div class="st-ai" data-ai-entry="status">
+      <div class="t"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a6 6 0 0 0-6 6c0 2.2 1.2 3.5 2 4.5.5.7.8 1.3.8 2.5h6.4c0-1.2.3-1.8.8-2.5.8-1 2-2.3 2-4.5a6 6 0 0 0-6-6z"/><path d="M9.5 20h5M10 17.5h4"/></svg>AI 动态洞察</div>
+      <p>Max 连续 3 天查看您的报价动态，建议今日跟进；Sunrise 对新品发布反馈积极，可推送样品册。</p>
+    </div>
+
+    <!-- 动态卡片 -->
+    <div class="st-card">
+      <div class="hd"><div class="wa-av a2">Max</div><div class="who"><b>ABC GmbH - Max</b><span>2 小时前 · 德国</span></div><span class="tag blue">客户</span></div>
+      <div class="body">已收到报价单，价格可接受，希望确认样品寄送时间与交期。@销售一号 请提供 DHL 单号。</div>
+      <div class="cmt"><b>销售一号：</b>样品今日发出，DHL 单号稍后同步给您。</div>
+      <div class="acts"><span data-toast="已点赞"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 10v11H3V10zM7 10l4-7a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2l-1.5 7a2 2 0 0 1-2 1.5H7"/></svg>12</span><span data-toast="展开评论"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.7 9.7 0 0 1-3.9-.8L3 21l1.9-5a8.4 8.4 0 1 1 16.1-4.5z"/></svg>评论</span><span data-toast="已转为 CRM 跟进任务"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>建跟进</span></div>
+    </div>
+
+    <div class="st-card">
+      <div class="hd"><div class="wa-av a3">John</div><div class="who"><b>Sunrise LLC - John</b><span>昨天 16:40 · 美国</span></div><span class="tag blue">客户</span></div>
+      <div class="body">新品系列很棒！附现场展会实拍，希望获取全系列英文目录与阶梯报价。</div>
+      <div class="media"><div class="ph wide">展会实拍 1</div><div class="ph">产品陈列</div></div>
+      <div class="acts"><span data-toast="已点赞"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 10v11H3V10zM7 10l4-7a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2l-1.5 7a2 2 0 0 1-2 1.5H7"/></svg>28</span><span data-toast="展开评论"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.7 9.7 0 0 1-3.9-.8L3 21l1.9-5a8.4 8.4 0 1 1 16.1-4.5z"/></svg>评论</span><span data-toast="已转为 CRM 跟进任务"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>建跟进</span></div>
+    </div>
+
+    <div class="st-card">
+      <div class="hd"><div class="wa-av a4">王芳</div><div class="who"><b>恒星贸易 - 王芳</b><span>11-30 · 国内</span></div></div>
+      <div class="body">产品目录收到了，谢谢！我们下周有采购计划，会重点看 A 系列。</div>
+      <div class="acts"><span data-toast="已点赞"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 10v11H3V10zM7 10l4-7a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2l-1.5 7a2 2 0 0 1-2 1.5H7"/></svg>6</span><span data-toast="展开评论"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.7 9.7 0 0 1-3.9-.8L3 21l1.9-5a8.4 8.4 0 1 1 16.1-4.5z"/></svg>评论</span><span data-toast="已转为 CRM 跟进任务"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>建跟进</span></div>
+    </div>
+  </div>
+
+  <div class="wa-status-side">
+    <div class="side-sec">
+      <h4>待互动客户</h4>
+      <div class="side-item" data-link="b-08-03"><div class="wa-av a2">Max</div><div class="info"><b>ABC GmbH - Max</b><span>2 小时前查看您的动态</span></div><span class="tag blue">待跟进</span></div>
+      <div class="side-item" data-link="b-08-03"><div class="wa-av a3">John</div><div class="info"><b>Sunrise LLC - John</b><span>评论未回复</span></div><span class="tag yellow">1 条</span></div>
+      <div class="side-item" data-link="b-08-03"><div class="wa-av a5">Anna</div><div class="info"><b>Müller &amp; Co - Anna</b><span>点赞了您的产品动态</span></div></div>
+    </div>
+    <div class="side-sec">
+      <h4>我的动态</h4>
+      <div class="side-item" data-toast="已打开我的动态"><div class="wa-av a1">销</div><div class="info"><b>销售一号</b><span>本周发布 5 条 · 浏览 128</span></div></div>
+    </div>
+    <div class="side-sec">
+      <h4>动态设置</h4>
+      <button class="btn" style="width:100%;justify-content:flex-start;margin-bottom:8px" data-toast="已打开可见范围设置">可见范围设置</button>
+      <button class="btn" style="width:100%;justify-content:flex-start" data-toast="已打开动态提醒设置">动态提醒</button>
+    </div>
+  </div>
+
+</div>
+</div>
+<script src="../assets/page.js?v=20261210b"></script>
+</body></html>

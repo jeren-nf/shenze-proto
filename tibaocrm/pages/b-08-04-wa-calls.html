@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>通话 · TiBAO CRM</title>
+<script>(function(){try{var m=new URLSearchParams(location.search);var t=m.get('t');if(t&&t!=='blue')document.documentElement.setAttribute('data-theme',t);var f=m.get('fs');if(f&&f!=='standard')document.documentElement.setAttribute('data-fontsize',f);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/theme.css?v=20261210a">
+<link rel="stylesheet" href="../assets/overhaul.css?v=20261210a">
+<link rel="stylesheet" href="../assets/wa-web.css?v=20261210a"></head>
+<body class="pg">
+<div class="page-head"><div class="page-title">即刻沟通 · 通话</div><div class="flex"><span class="muted">语音与视频通话记录</span></div></div>
+<div class="wa-app" id="waApp">
+
+  <!-- ① 导航条 -->
+  <div class="wa-rail">
+    <div class="wa-rail-avatar" data-toast="个人资料">销</div>
+    <div class="wa-rail-item" data-link="b-08-03" title="对话"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.7 9.7 0 0 1-3.9-.8L3 21l1.9-5a8.4 8.4 0 1 1 16.1-4.5z"/></svg><span class="dot">3</span></div>
+    <div class="wa-rail-item on" data-toast="通话"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3 5.2 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.8 10.8a16 16 0 0 0 6 6l1.2-1.4a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.1 2.3z"/></svg></div>
+    <div class="wa-rail-item" data-toast="动态"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M4.5 9.5a8 8 0 0 1 15 0M6.5 13.5a5.3 5.3 0 0 0 11 0M2 6.5a12 12 0 0 1 20 0"/></svg></div>
+    <div class="wa-rail-item" data-toast="影音内容"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div>
+    <div class="wa-rail-spacer"></div>
+    <div class="wa-rail-item sm" data-toast="设置"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div>
+  </div>
+
+  <!-- ② 通话记录列表 -->
+  <div class="wa-list">
+    <div class="wa-list-head">
+      <div class="wa-list-title-row"><b>通话</b>
+        <div><button class="wa-icon-btn" id="newCallBtn" title="发起通话"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button class="wa-icon-btn" data-toast="更多选项"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button></div>
+      </div>
+      <div class="wa-search"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="callSearch" placeholder="搜索通话记录"></div>
+    </div>
+    <div class="wa-filters">
+      <button class="wa-chip on">全部</button><button class="wa-chip">未接</button><button class="wa-chip">已接</button><button class="wa-chip">视频</button>
+    </div>
+    <div class="wa-chats" id="callList">
+      <div class="wa-call-list-item" data-name="ABC GmbH - Max" data-kind="out" data-mode="video">
+        <div class="wa-av a1">Max</div>
+        <div class="info"><b>ABC GmbH - Max</b><span>今天 10:35 · 视频通话 · 12 分 34 秒</span></div>
+        <span class="wa-call-dir out"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </div>
+      <div class="wa-call-list-item" data-name="Sunrise LLC - John" data-kind="in" data-mode="voice">
+        <div class="wa-av a2">John</div>
+        <div class="info"><b>Sunrise LLC - John</b><span>昨天 16:20 · 语音通话 · 8 分 02 秒</span></div>
+        <span class="wa-call-dir in"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 7 7 17M16 17H7V8"/></svg></span>
+      </div>
+      <div class="wa-call-list-item" data-name="恒星贸易 - 王芳" data-kind="miss" data-mode="voice">
+        <div class="wa-av a3">王</div>
+        <div class="info"><b>恒星贸易 - 王芳</b><span>11-30 09:12 · 未接来电</span></div>
+        <span class="wa-call-dir miss"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 7 7 17M16 17H7V8"/></svg></span>
+      </div>
+      <div class="wa-call-list-item" data-name="Müller & Co - Anna" data-kind="out" data-mode="video">
+        <div class="wa-av a4">Anna</div>
+        <div class="info"><b>Müller &amp; Co - Anna</b><span>11-28 14:05 · 视频通话 · 21 分 18 秒</span></div>
+        <span class="wa-call-dir out"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </div>
+      <div class="wa-call-list-item" data-name="Ocean Trading - David" data-kind="in" data-mode="voice">
+        <div class="wa-av a5">David</div>
+        <div class="info"><b>Ocean Trading - David</b><span>11-25 11:40 · 语音通话 · 5 分 46 秒</span></div>
+        <span class="wa-call-dir in"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 7 7 17M16 17H7V8"/></svg></span>
+      </div>
+      <div class="wa-call-list-item" data-name="外贸一组（群）" data-kind="out" data-mode="video">
+        <div class="wa-av a1">组</div>
+        <div class="info"><b>外贸一组（群）</b><span>11-24 15:30 · 群组视频通话 · 32 分 10 秒</span></div>
+        <span class="wa-call-dir out"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 通话详情 / 影音区 -->
+  <div class="wa-conv" id="waConv">
+    <div class="wa-conv-head">
+      <div class="wa-av a1">Max</div>
+      <div class="wa-conv-who"><b id="callTitle">ABC GmbH - Max</b><span id="callSub">视频通话记录 · 今天 10:35</span></div>
+      <div class="wa-conv-actions">
+        <button class="wa-icon-btn" id="reVideoBtn" title="视频通话"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg></button>
+        <button class="wa-icon-btn" id="reVoiceBtn" title="语音通话"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3 5.2 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.8 10.8a16 16 0 0 0 6 6l1.2-1.4a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.1 2.3z"/></svg></button>
+      </div>
+    </div>
+    <div style="flex:1;overflow:auto;padding:22px 6%;display:flex;flex-direction:column;gap:14px;background:#f7f8fa">
+      <div class="card" style="margin:0">
+        <div class="card-h"><span class="t">最近通话</span><span class="muted">共 6 条记录</span></div>
+        <div class="wa-call-list-item" style="border:0;border-radius:6px;background:var(--primary-bg)">
+          <div class="wa-av a1">Max</div><div class="info"><b>ABC GmbH - Max</b><span>视频通话 · 12 分 34 秒 · 今天 10:35</span></div>
+          <button class="btn sm primary" data-toast="已回拨视频通话">回拨</button>
+        </div>
+      </div>
+      <div class="card" style="margin:0">
+        <div class="card-h"><span class="t">影音内容</span><span class="muted">通话中共享的文件与截图</span></div>
+        <div class="wa-media-row">
+          <div class="wa-media-thumb" data-toast="查看截图">会议截图 1</div>
+          <div class="wa-media-thumb" data-toast="查看截图">产品演示</div>
+          <div class="wa-media-thumb" data-toast="查看文档">报价说明</div>
+        </div>
+      </div>
+      <div class="card" style="margin:0">
+        <div class="card-h"><span class="t">通话小结（AI 生成）</span><span class="tag blue">AI 生成</span></div>
+        <div class="muted" style="line-height:1.8;font-size:13px">
+          客户确认报价单 QT-2026-018，重点询问 30 天交期可行性；已口头约定 30% 预付款后加急排产。
+          建议 24 小时内发送书面交期确认与付款条件，并同步 CRM 商机阶段为「报价确认」。
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="btn sm primary" data-toast="已写入 CRM 商机动态">写入 CRM</button>
+          <button class="btn sm" data-toast="已复制小结">复制</button>
+        </div>
+      </div>
+    </div>
+    <!-- 通话中遮罩（含视频画面） -->
+    <div class="wa-call-overlay" id="waCallOverlay">
+      <div class="video-mock">视频通话画面<div class="pip">我</div></div>
+      <div class="who" id="ovName">ABC GmbH - Max</div><div class="st" id="waCallStatus">视频通话接通中…</div>
+      <div class="wa-call-ctrls">
+        <div class="c" data-toast="已静音" title="静音"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5 6 9H3v6h3l5 4zM15 9l6 6M21 9l-6 6"/></svg></div>
+        <div class="c" data-toast="摄像头已开启" title="摄像头"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg></div>
+        <div class="c end" id="waCallEnd" title="挂断"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a17 17 0 0 1 18 0M4 16a12 12 0 0 1 16 0M8 20a6 6 0 0 1 8 0"/></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ 联系人信息 -->
+  <div class="wa-info">
+    <div class="wa-info-head"><b>通话对象</b><button class="wa-icon-btn" data-toast="已收起"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="wa-info-profile">
+      <div class="wa-av a1">Max</div>
+      <div class="nm" id="sideName">Max Mustermann</div><div class="ph">+49 170 5678 1234</div>
+      <span class="tag green">已关联 CRM 客户</span>
+    </div>
+    <div class="wa-sec">
+      <h4>通话操作</h4>
+      <div class="wa-quick">
+        <button class="btn" id="sideVideo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg>视频通话</button>
+        <button class="btn" id="sideVoice"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3 5.2 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.8 10.8a16 16 0 0 0 6 6l1.2-1.4a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.1 2.3z"/></svg>语音通话</button>
+        <button class="btn" data-link="b-08-03"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.7 9.7 0 0 1-3.9-.8L3 21l1.9-5a8.4 8.4 0 1 1 16.1-4.5z"/></svg>发消息</button>
+        <button class="btn" data-link="b-03-02d"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>查看客户详情</button>
+      </div>
+    </div>
+    <div class="wa-sec">
+      <h4>AI 辅助</h4>
+      <div class="wa-ai-entry" data-ai-entry><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/></svg>
+        <div class="t"><b>AI辅助沟通</b><span>基于通话小结生成跟进建议</span></div>
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="m9 18 6-6-6-6"/></svg>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../assets/page.js?v=20261210a"></script>
+<script>
+(function(){
+  var items=[].slice.call(document.querySelectorAll('#callList .wa-call-list-item'));
+  var callTitle=document.getElementById('callTitle'),callSub=document.getElementById('callSub'),
+      sideName=document.getElementById('sideName'),ovName=document.getElementById('ovName');
+  var subMap={video:'视频通话',voice:'语音通话'};
+  items.forEach(function(it){it.addEventListener('click',function(){
+    items.forEach(function(x){x.style.background=''});
+    it.style.background='var(--primary-bg)';
+    var n=it.dataset.name;
+    if(callTitle)callTitle.textContent=n;
+    if(sideName)sideName.textContent=n;
+    if(ovName)ovName.textContent=n;
+    if(callSub)callSub.textContent=subMap[it.dataset.mode]+' · '+it.querySelector('.info span').textContent.split(' · ').slice(1).join(' · ');
+  });});
+  var cs=document.getElementById('callSearch');
+  if(cs)cs.addEventListener('input',function(){var k=cs.value.trim().toLowerCase();
+    items.forEach(function(it){it.style.display=(!k||it.dataset.name.toLowerCase().indexOf(k)>=0)?'':'none';});});
+  [].slice.call(document.querySelectorAll('.wa-chip')).forEach(function(ch){ch.addEventListener('click',function(){
+    [].slice.call(document.querySelectorAll('.wa-chip')).forEach(function(x){x.classList.remove('on')});ch.classList.add('on');
+    var t=ch.textContent.trim();items.forEach(function(it){var m=it.dataset.mode,k=it.dataset.kind;
+      var show=t==='全部'||(t==='未接'&&k==='miss')||(t==='已接'&&k!=='miss')||(t==='视频'&&m==='video');
+      it.style.display=show?'':'none';});
+  });});
+  var ov=document.getElementById('waCallOverlay'),st=document.getElementById('waCallStatus');
+  function start(mode){if(!ov)return;ov.classList.add('show');if(st)st.textContent=mode==='video'?'视频通话接通中…':'语音通话接通中…';}
+  ['reVideoBtn','sideVideo'].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('click',function(){start('video')})});
+  ['reVoiceBtn','sideVoice'].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('click',function(){start('voice')})});
+  var nb=document.getElementById('newCallBtn');if(nb)nb.addEventListener('click',function(){start('voice')});
+  var end=document.getElementById('waCallEnd');if(end)end.addEventListener('click',function(){if(ov)ov.classList.remove('show');try{parent.postMessage({toast:'通话已结束'},'*')}catch(e){}});
+  var ai=document.querySelector('[data-ai-entry]');if(ai)ai.addEventListener('click',function(){try{parent.postMessage({openAi:{type:'chat'}},'*')}catch(e){}});
+})();
+</script>
+</body></html>

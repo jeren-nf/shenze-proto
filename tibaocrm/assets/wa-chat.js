@@ -24,11 +24,11 @@ function ensureUI(){
   return {menu:menu,bar:bar};
 }
 function updateCount(){
-  var n=qsa('.msg.selected').length,c=qs('#waSelCount');if(c)c.textContent=n;
+  var n=qsa('[data-wa-msg].selected').length,c=qs('#waSelCount');if(c)c.textContent=n;
 }
 function clearSelection(){
   selectionMode=false;
-  qsa('.msg.selected').forEach(function(m){m.classList.remove('selected')});
+  qsa('[data-wa-msg].selected').forEach(function(m){m.classList.remove('selected')});
   var ui=ensureUI();ui.menu.classList.remove('show');ui.bar.classList.remove('show');
 }
 function startSelection(msg){
@@ -38,7 +38,7 @@ function startSelection(msg){
 }
 
 document.addEventListener('contextmenu',function(e){
-  var msg=e.target.closest('.msg[data-wa-msg]');
+  var msg=e.target.closest('[data-wa-msg]');
   if(!msg)return;
   e.preventDefault();lastTarget=msg;
   var ui=ensureUI(),x=Math.min(e.clientX,window.innerWidth-190),y=Math.min(e.clientY,window.innerHeight-90);
@@ -54,12 +54,12 @@ document.addEventListener('click',function(e){
     return;
   }
   if(e.target.closest('[data-wa-ai]')){
-    if(!qsa('.msg.selected').length){try{parent.postMessage({toast:'请先选择至少一条消息'},'*');}catch(_){}return;}
+    if(!qsa('[data-wa-msg].selected').length){try{parent.postMessage({toast:'请先选择至少一条消息'},'*');}catch(_){}return;}
     post({openAi:{type:'chat'}});return;
   }
   if(e.target.closest('[data-wa-cancel]')){clearSelection();return;}
   if(selectionMode){
-    var msg=e.target.closest('.msg[data-wa-msg]');
+    var msg=e.target.closest('[data-wa-msg]');
     if(msg){msg.classList.toggle('selected');updateCount();return;}
   }
   if(!e.target.closest('#waCtxMenu'))ui.menu.classList.remove('show');

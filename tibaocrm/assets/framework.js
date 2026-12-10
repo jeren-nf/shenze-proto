@@ -31,6 +31,7 @@ const PAGES = {
   "b-08-01":{t:"账号与扫码",f:"b-08-01-wa-account.html",app:"front",ic:"phone"},
   "b-08-02":{t:"会话列表",f:"b-08-02-wa-sessions.html",app:"front",ic:"chat"},
   "b-08-03":{t:"消息会话",f:"b-08-03-wa-chat.html",app:"front",ic:"chat"},
+  "b-08-04":{t:"通话",f:"b-08-04-wa-calls.html",app:"front",ic:"phone"},
   "b-08-05":{t:"好友",f:"b-08-05-wa-contacts.html",app:"front",ic:"id-card"},
   "b-08-06":{t:"客户侧栏",f:"b-08-06-wa-sidepanel.html",app:"front",ic:"user",hidden:1},
   "b-09-01":{t:"AI三维获客",f:"b-09-01-ai-prospect.html",app:"front",ic:"sparkles"},
@@ -99,7 +100,7 @@ const PAGES = {
 const NAV_FRONT = [
   {mod:"首页",ic:"home",items:[["工作台","b-01"],["仪表盘","b-06"]]},
   {mod:"邮件中心",ic:"mail",items:[["邮箱","b-07-02"],["写邮件","b-07-04"],["客户速查","b-07-05"],["邮箱绑定","b-07-01"]]},
-  {mod:"即刻沟通",ic:"chat",items:[["会话","b-08-03"],["好友","b-08-05"]]},
+  {mod:"即刻沟通",ic:"chat",items:[["会话","b-08-03"],["通话","b-08-04"],["好友","b-08-05"]]},
   {mod:"AI智能体",ic:"sparkles",items:[["三维获客智能体","b-09-01"],["线索/客户背调智能体","b-09-02"],["营销内容生成智能体","b-09-03"],["客户盘活智能体","b-09-05"]]},
   {mod:"线索管理",ic:"magnet",items:[["线索","b-02-01"],["线索池","b-02-02"],["线索时间轴","b-02-03"]]},
   {mod:"客户管理",ic:"users",items:[["公海","b-03-01"],["客户","b-03-02"],["联系人","b-03-03"],["客户时间轴","b-03-04"],["跟进记录","b-03-05"]]},
@@ -179,7 +180,7 @@ function toast(msg){ // 前置声明，addTab 中 15 个上限提示用到
 }
 
 // 版本参数：避免本地预览时 iframe 命中旧页面缓存
-const BUILD_VER="20261207b";
+const BUILD_VER="20261210a";
 function pageURL(f){return "pages/"+f+"?v="+BUILD_VER+"&t="+(cfg.theme||"blue")+"&fs="+(cfg.fontSize||"standard");}
 view.addEventListener("load",syncFrameTheme);
 function openPage(id){

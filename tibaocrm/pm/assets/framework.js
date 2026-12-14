@@ -183,7 +183,7 @@ function toast(msg){ // 前置声明，addTab 中 15 个上限提示用到
 }
 
 // 版本参数：避免本地预览时 iframe 命中旧页面缓存
-const BUILD_VER="20261214a";
+const BUILD_VER="20261215a";
 function pageURL(f){return "pages/"+f+"?v="+BUILD_VER+"&t="+(cfg.theme||"blue")+"&fs="+(cfg.fontSize||"standard");}
 view.addEventListener("load",syncFrameTheme);
 function openPage(id){
@@ -358,6 +358,12 @@ const BELLS=[
   {ic:"check-circle",tt:"审批提醒",desc:["员工","李雷","提交的 AI token 申请待你处理"],click:"李雷",
    brief:[["申请人","李雷"],["申请类型","AI token 额度"],["申请额度","500 积分"],["提交时间","今天 08:45"]],
    dd:"1 小时前",link:"a-04",unread:false},
+  {ic:"mail",tt:"邮件追踪 · 已被阅读",desc:["你发出的邮件","「报价确认 QT-2026-018」","已被 Max 首次打开阅读"],click:"「报价确认 QT-2026-018」",
+   brief:[["邮件主题","报价确认 - QT-2026-018"],["收件人","max@abc.de"],["阅读时间","今天 10:35"],["阅读次数","首次打开"]],
+   dd:"今天 10:35",link:"b-07-02",unread:true},
+  {ic:"mail",tt:"邮件追踪 · 超时未读",desc:["你发出的邮件","「产品目录与公司介绍」","已发出超过 72 小时仍未被阅读，建议跟进"],click:"「产品目录与公司介绍」",
+   brief:[["邮件主题","产品目录与公司介绍"],["收件人","anna@global-trade.com"],["发出时间","11-28 15:20"],["状态","超 72 小时未读"]],
+   dd:"昨天 16:00",link:"b-07-02",unread:true},
 ];
 const NOTICES=[
   {tt:"关于 CRM 系统升级至 V2.3 的通知",dd:"2026-12-01",body:"本次升级新增 AI 智能体、SLA 控制台与离职继承功能，详情请联系管理员。"},
@@ -498,6 +504,7 @@ window.addEventListener("message",function(e){
   else if(d.nav&&d.nav.id){
     // 「开启背调」等跨页动作携带参数：在下一次 openPage 时拼到 iframe URL
     if(d.nav.research)pendingNavQuery="company="+encodeURIComponent(d.nav.research);
+    else if(d.nav.query)pendingNavQuery=d.nav.query;
     closeAiDrawer();openPage(d.nav.id);
   }
   else if(d.feedback){toast(d.feedback);}

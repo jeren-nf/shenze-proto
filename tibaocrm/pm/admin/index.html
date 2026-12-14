@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TiBAO CRM · 平台端</title>
+<link rel="stylesheet" href="../assets/theme.css">
+<style>
+#topbar{position:sticky;top:0;z-index:500;height:var(--header-h);background:#172B4D;border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.tb-left{display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:8px}
+.logo-mark{width:28px;height:28px;border-radius:6px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.logo-name{font-weight:700;font-size:16px;color:#fff}
+.tagline{color:rgba(255,255,255,.6);font-size:13px}
+#main{display:flex;height:calc(100vh - var(--header-h))}
+#sidebar{width:var(--sidebar-w);background:#fff;border-right:1px solid var(--border-light);overflow:auto}
+.nav-grp{padding:12px 16px 4px;font-size:11px;color:var(--text-3);letter-spacing:.5px}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 16px;cursor:pointer;color:var(--text-2);font-size:14px;border-left:3px solid transparent;transition:.12s}
+.nav-item:hover{background:var(--bg-hover);color:var(--text)}
+.nav-item.on{background:var(--primary-bg);color:var(--primary);border-left-color:var(--primary);font-weight:600}
+#content{flex:1;overflow:hidden;background:var(--bg-page)}
+#view{width:100%;height:100%;border:0;display:block}
+</style>
+</head>
+<body>
+<header id="topbar">
+  <div class="tb-left">
+    <div class="logo"><span class="logo-mark">T</span><span class="logo-name">TiBAO CRM</span></div>
+    <span class="tagline">平台端 · 多租户运营</span>
+  </div>
+  <a href="../index.html" class="btn" style="background:rgba(255,255,255,.12);border-color:transparent;color:#fff">‹ 返回业务前台</a>
+</header>
+<div id="main">
+  <aside id="sidebar"><div id="navTree"></div></aside>
+  <section id="content"><iframe id="view" src="../pages/p-01-01-tenants.html" title="平台端内容区"></iframe></section>
+</div>
+<script>
+const P={
+  "p-01-01":"p-01-01-tenants.html","p-01-02":"p-01-02-tenant-create.html","p-01-03":"p-01-03-tenant-config.html","p-01-04":"p-01-04-tenant-status.html","p-01-05":"p-01-05-tenant-admin.html",
+  "p-02-01":"p-02-01-plans.html","p-02-02":"p-02-02-tenant-plan.html",
+  "p-03-01":"p-03-01-usage.html","p-03-02":"p-03-02-billing.html",
+  "p-04-01":"p-04-01-monitoring.html","p-04-02":"p-04-02-audit.html","p-04-03":"p-04-03-isolation.html",
+};
+const NAV=[
+  {grp:"租户管理",items:[["租户列表","p-01-01"],["创建租户","p-01-02"]]},
+  {grp:"套餐与配额",items:[["套餐管理","p-02-01"],["租户套餐","p-02-02"]]},
+  {grp:"用量与计费",items:[["用量统计","p-03-01"],["账单与续费","p-03-02"]]},
+  {grp:"平台运维",items:[["租户监控","p-04-01"],["操作审计","p-04-02"],["数据隔离","p-04-03"]]},
+];
+const view=document.getElementById("view");
+function openPage(id){const f=P[id];if(!f)return;view.src="../pages/"+f;document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("on",n.dataset.id===id));}
+document.getElementById("navTree").innerHTML=NAV.map(g=>`<div class="nav-grp">${g.grp}</div>`+g.items.map(([t,id])=>`<div class="nav-item" data-id="${id}">${t}</div>`).join("")).join("");
+document.addEventListener("click",e=>{const n=e.target.closest(".nav-item");if(n)openPage(n.dataset.id);});
+window.addEventListener("message",e=>{const d=e.data||{};if(d.nav&&d.nav.id)openPage(d.nav.id);});
+openPage("p-01-01");
+</script>
+</body>
+</html>

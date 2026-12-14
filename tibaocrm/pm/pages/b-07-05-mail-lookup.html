@@ -4,9 +4,105 @@
 <title>客户速查 · TiBAO CRM</title>
 <script>(function(){try{var m=new URLSearchParams(location.search);var t=m.get('t');if(t&&t!=='blue')document.documentElement.setAttribute('data-theme',t);var f=m.get('fs');if(f&&f!=='standard')document.documentElement.setAttribute('data-fontsize',f);}catch(e){}})();</script>
 <link rel="stylesheet" href="../assets/theme.css?v=20261207b">
-<link rel="stylesheet" href="../assets/overhaul.css?v=20261207b"></head>
+<link rel="stylesheet" href="../assets/overhaul.css?v=20261215a"></head>
 <body class="pg">
-<div class="page-head"><div class="page-title">客户速查</div><div class="flex"></div></div><div class="notice info"><span>只记得公司名、联系人或邮箱片段时，快速反查 CRM 客户/线索，确认“这封邮件对应谁、之前聊过什么、下一步怎么接着聊”</span><span class="grow"></span></div><div class="card"><div class="flex mb"><input class="input" placeholder="公司 / 联系人 / 邮箱关键词" style="min-width:260px"><button class="btn primary" data-feedback='已搜索匹配客户'>搜索</button></div><div class="result-card"><div class="flex"><strong>ABC GmbH</strong><span class="grow"></span><span class="tag green">已成交</span></div><div class="muted mt">联系人：Max · 负责人：李雷 · 往来 18 封（来信 10 / 回信 8）· 最近回复 12-01</div><div class="src"><span class="muted">最近往来：12-01</span><span><button class="btn link" data-link="b-07-04">去写信</button><span class="link" data-link="b-03-02d" style="margin-left:12px">客户详情</span></span></div></div><div class="result-card"><div class="flex"><strong>Sunrise LLC</strong><span class="grow"></span><span class="tag green">已成交</span></div><div class="muted mt">联系人：John · 负责人：李雷 · 往来 6 封（来信 3 / 回信 3）· 最近回复 11-28</div><div class="src"><span class="muted">最近往来：11-28</span><span><button class="btn link" data-link="b-07-04">去写信</button><span class="link" data-link="b-03-02d" style="margin-left:12px">客户详情</span></span></div></div></div>
-<script src="../assets/page.js?v=20261207b"></script>
+<div class="page-head"><div class="page-title">客户速查</div><div class="flex"><button class="btn" data-link="b-07-02">返回邮箱</button><button class="btn primary" data-link="b-07-04">写邮件</button></div></div>
+<div class="notice info"><span>只记得公司名、联系人或邮箱片段时，快速反查 CRM 客户/线索——确认“这封邮件对应谁、之前聊过什么、下一步怎么接着聊”</span><span class="grow"></span></div>
 
+<div class="lookup-wrap">
+<div class="lookup-search card">
+  <div class="lk-search-row"><input class="input" id="lkKw" placeholder="公司 / 联系人 / 邮箱关键词，如 ABC、max、QT-2026"><button class="btn primary" id="lkBtn">搜索</button></div>
+  <div class="lk-filters">
+    <span class="muted">类型</span>
+    <button class="chip on" data-lk-type="all">全部</button>
+    <button class="chip" data-lk-type="customer">客户</button>
+    <button class="chip" data-lk-type="lead">线索</button>
+    <span class="lk-f-sep"></span>
+    <span class="muted">阶段</span>
+    <button class="chip on" data-lk-stage="all">全部</button>
+    <button class="chip" data-lk-stage="deal">已成交</button>
+    <button class="chip" data-lk-stage="follow">跟进中</button>
+    <span class="grow"></span>
+    <span class="muted">支持全局字段模糊匹配 · 数据来自客户库与往来邮件</span>
+  </div>
+</div>
+
+<div class="lookup-body">
+  <div class="lk-list card">
+    <div class="lk-list-hd"><b>匹配结果 <span class="tag blue" id="lkCount">3</span></b><span class="grow"></span><span class="muted">按最近往来排序</span></div>
+    <div class="lk-item on" data-cust="abc" data-type="customer" data-stage="deal">
+      <div class="lk-ava">AB</div>
+      <div class="lk-item-main"><div class="lk-item-t"><b>ABC GmbH</b><span class="tag green">已成交</span></div><div class="muted">Max Mustermann · max@abc.de · 德国</div><div class="lk-meta">往来 18 封（来信 10 / 回信 8）· 负责人 李雷</div></div>
+      <div class="lk-item-ft"><span class="muted">最近往来 12-01</span></div>
+    </div>
+    <div class="lk-item" data-cust="sun" data-type="customer" data-stage="follow">
+      <div class="lk-ava">SU</div>
+      <div class="lk-item-main"><div class="lk-item-t"><b>Sunrise LLC</b><span class="tag blue">跟进中</span></div><div class="muted">Anna Berg · anna@sun.com · 美国</div><div class="lk-meta">往来 6 封（来信 3 / 回信 3）· 负责人 李雷</div></div>
+      <div class="lk-item-ft"><span class="muted">最近往来 11-28</span></div>
+    </div>
+    <div class="lk-item" data-cust="novak" data-type="lead" data-stage="follow">
+      <div class="lk-ava">PN</div>
+      <div class="lk-item-main"><div class="lk-item-t"><b>Novak GmbH</b><span class="tag yellow">线索</span></div><div class="muted">Peter Novak · peter@novak-gmbh.de · 德国</div><div class="lk-meta">往来 3 封（来信 1 / 回信 2）· 负责人 天宝</div></div>
+      <div class="lk-item-ft"><span class="muted">最近往来 12-12</span></div>
+    </div>
+  </div>
+
+  <div class="lk-detail card" id="lkDetail">
+    <div class="lk-d-empty" id="lkEmpty">从左侧选择一条结果，查看客户档案与往来轨迹</div>
+    <div id="lkProfile" style="display:none">
+      <div class="lk-p-hd"><div class="lk-ava lg" id="lkAva">AB</div><div><h3 id="lkName">ABC GmbH</h3><div class="muted" id="lkSub">客户 · 德国 · 负责人 李雷</div></div><span class="grow"></span><span class="tag green" id="lkStage">已成交</span></div>
+      <div class="lk-p-stats"><div><b>18</b><span>往来邮件</span></div><div><b>¥86万</b><span>累计报价</span></div><div><b>12-01</b><span>最近联系</span></div><div><b>3</b><span>跟进计划</span></div></div>
+      <div class="lk-tabs"><button class="lk-tab on" data-lktab="timeline">往来轨迹</button><button class="lk-tab" data-lktab="contact">联系人</button><button class="lk-tab" data-lktab="plan">跟进计划</button><button class="lk-tab" data-lktab="profile">客户信息</button></div>
+      <div class="lk-pane" data-lkpane="timeline">
+        <div class="lk-tl">
+          <div class="lk-tl-i"><span class="lk-tl-d">12-01</span><span class="lk-dot"></span><div><b>回信 · 报价确认 QT-2026-018</b><div class="muted">已读 · 对方打开 2 次，点击报价单链接</div></div><button class="btn link" data-link="b-07-03">查看邮件</button></div>
+          <div class="lk-tl-i"><span class="lk-tl-d">11-28</span><span class="lk-dot"></span><div><b>来信 · 交期与付款方式确认</b><div class="muted">Max 提出交期缩短至 30 天、改付款方式</div></div><button class="btn link" data-link="b-07-03">查看邮件</button></div>
+          <div class="lk-tl-i"><span class="lk-tl-d">11-20</span><span class="lk-dot"></span><div><b>发信 · 产品目录与公司介绍</b><div class="muted">附件 TiBAO-Brake-Catalog.pdf · 未读</div></div><button class="btn link" data-link="b-07-03">查看邮件</button></div>
+        </div>
+      </div>
+      <div class="lk-pane" data-lkpane="contact" style="display:none"><div class="lk-kv"><span>主联系人</span><b>Max Mustermann</b></div><div class="lk-kv"><span>职位</span><b>采购总监</b></div><div class="lk-kv"><span>邮箱</span><b>max@abc.de</b></div><div class="lk-kv"><span>电话</span><b>+49 30 12345678</b></div><div class="lk-kv"><span>决策角色</span><b>关键决策人</b></div></div>
+      <div class="lk-pane" data-lkpane="plan" style="display:none"><div class="lk-plan"><b>12-15　跟进报价单 QT-2026-018 确认结果</b><span class="tag blue">待办</span></div><div class="lk-plan"><b>12-20　发送 30 天交期正式报价</b><span class="tag yellow">计划</span></div><div class="lk-plan"><b>12-25　节假日问候 + 新年订单意向</b><span class="tag yellow">计划</span></div></div>
+      <div class="lk-pane" data-lkpane="profile" style="display:none"><div class="lk-kv"><span>客户名称</span><b>ABC GmbH</b></div><div class="lk-kv"><span>来源</span><b>展会名录</b></div><div class="lk-kv"><span>行业</span><b>汽车配件</b></div><div class="lk-kv"><span>地区</span><b>德国</b></div><div class="lk-kv"><span>客户评分</span><b>A（高意向）</b></div><div class="lk-kv"><span>负责人</span><b>李雷</b></div></div>
+      <div class="lk-p-actions"><button class="btn primary" data-link="b-07-04">去写信</button><button class="btn" data-link="b-03-02d">客户详情</button><button class="btn" data-feedback="已新建跟进任务">＋ 新建跟进</button></div>
+    </div>
+  </div>
+</div>
+</div>
+<script src="../assets/page.js?v=20261215a"></script>
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var DATA={
+    abc:{ava:'AB',name:'ABC GmbH',sub:'客户 · 德国 · 负责人 李雷',stage:'已成交',stageCls:'green'},
+    sun:{ava:'SU',name:'Sunrise LLC',sub:'客户 · 美国 · 负责人 李雷',stage:'跟进中',stageCls:'blue'},
+    novak:{ava:'PN',name:'Novak GmbH',sub:'线索 · 德国 · 负责人 天宝',stage:'线索',stageCls:'yellow'}
+  };
+  var type='all',stageF='all';
+  function filter(){
+    var kw=($('#lkKw').value||'').trim().toLowerCase(),n=0;
+    $$('.lk-item').forEach(function(it){
+      var okT=type==='all'||it.getAttribute('data-type')===type;
+      var okS=stageF==='all'||it.getAttribute('data-stage')===stageF;
+      var okK=!kw||it.innerText.toLowerCase().indexOf(kw)>-1;
+      var ok=okT&&okS&&okK;it.style.display=ok?'':'none';if(ok)n++;
+    });
+    $('#lkCount').textContent=n;
+  }
+  $('#lkBtn').addEventListener('click',filter);
+  $('#lkKw').addEventListener('keydown',function(e){if(e.key==='Enter')filter()});
+  $$('[data-lk-type]').forEach(function(b){b.addEventListener('click',function(){$$('[data-lk-type]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');type=b.getAttribute('data-lk-type');filter()})});
+  $$('[data-lk-stage]').forEach(function(b){b.addEventListener('click',function(){$$('[data-lk-stage]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');stageF=b.getAttribute('data-lk-stage');filter()})});
+  $$('.lk-item').forEach(function(it){it.addEventListener('click',function(){
+    $$('.lk-item').forEach(function(x){x.classList.remove('on')});it.classList.add('on');
+    var d=DATA[it.getAttribute('data-cust')];
+    $('#lkEmpty').style.display='none';$('#lkProfile').style.display='';
+    $('#lkAva').textContent=d.ava;$('#lkName').textContent=d.name;$('#lkSub').textContent=d.sub;
+    $('#lkStage').textContent=d.stage;$('#lkStage').className='tag '+d.stageCls;
+  })});
+  $$('.lk-tab').forEach(function(b){b.addEventListener('click',function(){
+    $$('.lk-tab').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    $$('.lk-pane').forEach(function(p){p.style.display=p.getAttribute('data-lkpane')===b.getAttribute('data-lktab')?'':'none'});
+  })});
+})();
+</script>
 </body></html>

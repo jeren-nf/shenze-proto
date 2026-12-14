@@ -35,6 +35,8 @@ window.tibaoTypewriter=function(el,text,opts){
 document.addEventListener('click',function(e){
   // 需求9：iframe 内任意点击都通知父框架收起头像/样式下拉
   try{parent.postMessage({pageClick:true},'*');}catch(_){}
+  var navQuery=e.target.closest('[data-nav-query]');
+  if(navQuery){e.preventDefault();try{parent.postMessage({nav:{id:navQuery.getAttribute('data-link')||'b-07-04',query:navQuery.getAttribute('data-nav-query')}},'*');}catch(_){}return;}
   var link=e.target.closest('[data-link]');
   if(link){e.preventDefault();try{parent.postMessage({nav:{id:link.getAttribute('data-link')}},'*');}catch(_){}return;}
   var navResearch=e.target.closest('[data-nav-research]');

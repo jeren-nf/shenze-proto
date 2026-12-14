@@ -4,18 +4,23 @@
 <title>写信 · TiBAO CRM</title>
 <script>(function(){try{var m=new URLSearchParams(location.search);var t=m.get('t');if(t&&t!=='blue')document.documentElement.setAttribute('data-theme',t);var f=m.get('fs');if(f&&f!=='standard')document.documentElement.setAttribute('data-fontsize',f);}catch(e){}})();</script>
 <link rel="stylesheet" href="../assets/theme.css?v=20261207b">
-<link rel="stylesheet" href="../assets/overhaul.css?v=20261214a"></head>
+<link rel="stylesheet" href="../assets/overhaul.css?v=20261215a"></head>
 <body class="pg">
 <div class="page-head"><div class="page-title">写信</div><div class="flex"><button class="btn link" data-link="b-09-03">AI 生成</button><button class="btn" data-toast="草稿已保存">存草稿</button><button class="btn primary" data-toast="邮件已发送并归入已发送">发送</button><button class="btn" data-toast="已取消，返回邮箱">取消</button></div></div>
 <div class="compose-wrap">
 <div class="compose-main card">
-<div class="form-item"><span class="label req">收件人</span><input class="input" placeholder="回车成签；可从右侧通讯录或 CRM 客户/线索邮箱挑选" id="rcptTo" value="max@abc.de"></div>
-<div class="form-item" id="ccRow" style="display:none"><span class="label">抄送</span><input class="input" placeholder="多个邮箱用逗号分隔；可点右侧通讯录添加" id="rcptCc"></div>
-<div class="form-item compose-meta-row">
-  <label class="inline-check"><input type="checkbox" id="massSend"> 群发单显</label>
-  <span class="muted">收件人各自收到一封、彼此不可见</span>
+<div class="form-item rcpt-field"><span class="label req">收件人</span>
+  <div class="rcpt-row">
+    <input class="input" placeholder="回车成签；可从右侧通讯录或 CRM 客户/线索邮箱挑选" id="rcptTo" value="max@abc.de">
+    <div class="rcpt-ops">
+      <button type="button" class="rcpt-op" id="toggleCcBtn">＋抄送</button>
+      <label class="rcpt-op rcpt-check" title="收件人各自收到一封、彼此不可见"><input type="checkbox" id="massSend"> 群发单显</label>
+      <button type="button" class="rcpt-op" id="openCtBtn">通讯录</button>
+    </div>
+  </div>
 </div>
-<div class="form-item"><span class="label req">主题</span><input class="input" value="Re: 报价确认 - QT-2026-018"></div>
+<div class="form-item" id="ccRow" style="display:none"><span class="label">抄送</span><input class="input" placeholder="多个邮箱用逗号分隔；可点右侧通讯录添加" id="rcptCc"></div>
+<div class="form-item"><span class="label req">主题</span><input class="input" id="mailSubject" value="Re: 报价确认 - QT-2026-018"></div>
 <div class="form-item"><span class="label">正文</span>
 <div class="rt-toolbar" id="rtToolbar">
   <div class="rt-line">
@@ -33,8 +38,7 @@
     <span class="rt-sep"></span>
     <div class="rt-select"><button type="button" class="rt-color-btn" data-toggle="colorMenu" title="字体颜色"><span class="rt-color-a">A</span><span class="rt-color-bar" style="background:#e4393c"></span></button><div class="rt-menu colors" id="colorMenu"><div data-cmd="color" data-val="#e4393c" style="background:#e4393c"></div><div data-cmd="color" data-val="#000000" style="background:#000"></div><div data-cmd="color" data-val="#1a73e8" style="background:#1a73e8"></div><div data-cmd="color" data-val="#00897b" style="background:#00897b"></div><div data-cmd="color" data-val="#8e24aa" style="background:#8e24aa"></div><div data-cmd="color" data-val="#ed6c02" style="background:#ed6c02"></div></div></div>
     <div class="rt-select"><button type="button" class="rt-color-btn" data-toggle="bgMenu" title="字体背景"><span class="rt-color-a">A</span><span class="rt-color-bar" style="background:#fff176"></span></button><div class="rt-menu colors" id="bgMenu"><div data-cmd="bg" data-val="#fff176" style="background:#fff176"></div><div data-cmd="bg" data-val="#c8e6c9" style="background:#c8e6c9"></div><div data-cmd="bg" data-val="#bbdefb" style="background:#bbdefb"></div><div data-cmd="bg" data-val="#ffe0b2" style="background:#ffe0b2"></div><div data-cmd="bg" data-val="#f8bbd0" style="background:#f8bbd0"></div><div data-cmd="bg" data-val="#ffffff" style="background:#fff;border:1px solid var(--border)"></div></div></div>
-  </div>
-  <div class="rt-line">
+    <span class="rt-sep"></span>
     <div class="rt-select"><button type="button" class="rt-sel-btn" data-toggle="alignMenu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg> 对齐 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m6 9 6 6 6-6"/></svg></button><div class="rt-menu" id="alignMenu"><div data-cmd="align" data-val="left">左对齐</div><div data-cmd="align" data-val="center">居中</div><div data-cmd="align" data-val="right">右对齐</div><div data-cmd="align" data-val="justify">两端对齐</div></div></div>
     <button type="button" class="rt-btn" data-cmd="olist" title="有序列表" data-toast="有序列表（演示）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 6h10M10 12h10M10 18h10"/><text x="2" y="8" font-size="8" fill="currentColor" stroke="none">1</text><text x="2" y="14" font-size="8" fill="currentColor" stroke="none">2</text><text x="2" y="20" font-size="8" fill="currentColor" stroke="none">3</text></svg></button>
     <button type="button" class="rt-btn" data-cmd="ulist" title="无序列表" data-toast="无序列表（演示）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 6h10M10 12h10M10 18h10"/><circle cx="4" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.4" fill="currentColor" stroke="none"/></svg></button>
@@ -71,7 +75,7 @@
 </aside>
 <button type="button" class="ct-reopen" id="ctReopen" title="展开通讯录"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg><span>通讯录</span></button>
 </div>
-<script src="../assets/page.js?v=20261207b"></script>
+<script src="../assets/page.js?v=20261215a"></script>
 <script src="../assets/mail-ai.js?v=20261207b"></script>
 <script>
 (function(){
@@ -79,23 +83,39 @@
   var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   function toast(msg){try{parent.postMessage({toast:msg},'*')}catch(e){}}
 
-  // 抄送显隐
-  var ccRow = $('#ccRow');
-  var metaRow = $('.compose-meta-row');
-  // 群发单显 / 通讯录 快捷开关放进 meta 行
-  var toggleCc = document.createElement('button');
-  toggleCc.type='button'; toggleCc.className='ct-mini-btn'; toggleCc.textContent='＋ 抄送';
+  // 回复 / 转发：读取 URL 的 quote 参数，预填带原文的正文
+  var qp=new URLSearchParams(location.search), quote=qp.get('quote');
+  if(quote==='reply'||quote==='forward'){
+    var body=$('.editor-body');
+    var orig='<br><br><div class="quote-block"><div class="quote-hd">---------- 原始邮件 ----------</div>'+
+      '<div>发件人: Max Mustermann &lt;max@abc.de&gt;</div>'+
+      '<div>发送时间: 2026-12-03 10:30</div>'+
+      '<div>主题: 报价确认 - QT-2026-018</div><br>'+
+      '<div>您好，</div><div>关于报价单 QT-2026-018，我们已内部审核通过，请确认以下两点：</div>'+
+      '<div>1. 交期能否从 45 天缩短到 30 天；</div>'+
+      '<div>2. 付款方式能否改为 30% 预付、70% 见提单。</div><div>盼复，谢谢。</div><div>Max</div></div>';
+    if(quote==='reply'){
+      $('#rcptTo').value='max@abc.de';
+      document.getElementById('mailSubject').value='Re: 报价确认 - QT-2026-018';
+      body.innerHTML='Max，您好：<br><br>关于交期与付款方式，我的回复如下。<br><br>'+orig;
+      toast('已带入原文，请填写回复内容');
+    }else{
+      $('#rcptTo').value='';
+      document.getElementById('mailSubject').value='Fwd: 报价确认 - QT-2026-018';
+      body.innerHTML='您好，转发一封往来邮件供参考。<br><br>'+orig;
+      toast('已带入原文，请填写转发说明');
+    }
+  }
+
+  // 抄送显隐（收件人行内的 ＋抄送 按钮）
+  var ccRow = $('#ccRow'), toggleCc = $('#toggleCcBtn');
   toggleCc.addEventListener('click',function(){
     var show = ccRow.style.display==='none';
     ccRow.style.display = show ? '' : 'none';
-    toggleCc.textContent = show ? '－ 抄送' : '＋ 抄送';
+    toggleCc.textContent = show ? '－抄送' : '＋抄送';
     if(show) $('#rcptCc').focus();
   });
-  metaRow.insertBefore(toggleCc, metaRow.firstChild);
-  var openCtBtn = document.createElement('button');
-  openCtBtn.type='button'; openCtBtn.className='ct-mini-btn'; openCtBtn.textContent='通讯录';
-  openCtBtn.addEventListener('click',function(){setPanel(true)});
-  metaRow.appendChild(openCtBtn);
+  $('#openCtBtn').addEventListener('click',function(){setPanel(true)});
 
   $('#massSend').addEventListener('change',function(){toast(this.checked?'已开启群发单显（演示）':'已关闭群发单显（演示）')});
 

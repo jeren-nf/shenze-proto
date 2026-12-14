@@ -4,18 +4,18 @@
 <title>写信 · TiBAO CRM</title>
 <script>(function(){try{var m=new URLSearchParams(location.search);var t=m.get('t');if(t&&t!=='blue')document.documentElement.setAttribute('data-theme',t);var f=m.get('fs');if(f&&f!=='standard')document.documentElement.setAttribute('data-fontsize',f);}catch(e){}})();</script>
 <link rel="stylesheet" href="../assets/theme.css?v=20261207b">
-<link rel="stylesheet" href="../assets/overhaul.css?v=20261215a"></head>
+<link rel="stylesheet" href="../assets/overhaul.css?v=20261215b"></head>
 <body class="pg">
 <div class="page-head"><div class="page-title">写信</div><div class="flex"><button class="btn link" data-link="b-09-03">AI 生成</button><button class="btn" data-toast="草稿已保存">存草稿</button><button class="btn primary" data-toast="邮件已发送并归入已发送">发送</button><button class="btn" data-toast="已取消，返回邮箱">取消</button></div></div>
 <div class="compose-wrap">
 <div class="compose-main card">
-<div class="form-item rcpt-field"><span class="label req">收件人</span>
+<div class="form-item rcpt-field"><span class="label req" id="rcptLabel">收件人</span>
   <div class="rcpt-row">
     <input class="input" placeholder="回车成签；可从右侧通讯录或 CRM 客户/线索邮箱挑选" id="rcptTo" value="max@abc.de">
     <div class="rcpt-ops">
       <button type="button" class="rcpt-op" id="toggleCcBtn">＋抄送</button>
-      <label class="rcpt-op rcpt-check" title="收件人各自收到一封、彼此不可见"><input type="checkbox" id="massSend"> 群发单显</label>
-      <button type="button" class="rcpt-op" id="openCtBtn">通讯录</button>
+      <button type="button" class="rcpt-op" id="massSendBtn" title="收件人各自收到一封、彼此不可见">群发单显</button>
+      <button type="button" class="rcpt-op on" id="openCtBtn">通讯录</button>
     </div>
   </div>
 </div>
@@ -53,7 +53,7 @@
   </div>
 </div>
 <div class="editor-body" contenteditable="true">Hi Max，<br><br><span class="ai-selected">关于交期与付款方式的回复，我想先确认贵司可接受的交期范围，再给出对应方案。</span><br><br>（在 10:30 Max 写道…）</div>
-<div class="ai-inline-toolbar" id="aiInlineToolbar"><span class="ai-inline-avatar"><img class="tibao-mascot-img" src="../assets/tibao-mascot.png?v=20261206" alt="TiBAO AI 助手"><em>1次</em></span><button class="ai-inline-tool" data-ai-tool="continue"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>AI续写</button><button class="ai-inline-tool" data-ai-tool="polish"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20H4V4h12v4"/><path d="M14 14l6-6 2 2-6 6-3 1z"/></svg>AI润色</button><button class="ai-inline-tool" data-ai-tool="translate"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18z"/></svg>AI翻译<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button><span class="ai-inline-divider"></span><button class="ai-inline-tool ai-inline-close" data-ai-tool="close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>关闭</button></div>
+<div class="ai-inline-toolbar" id="aiInlineToolbar"><span class="ai-inline-avatar"><img class="tibao-mascot-img" src="../assets/tibao-mascot.png?v=20261206" alt="TiBAO AI 助手"><em>1次</em></span><button class="ai-inline-tool" data-ai-context="continue" data-ai-instruction="AI续写"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>AI续写</button><button class="ai-inline-tool" data-ai-context="polish" data-ai-instruction="AI润色"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20H4V4h12v4"/><path d="M14 14l6-6 2 2-6 6-3 1z"/></svg>AI润色</button><span class="ai-inline-divider"></span><button class="ai-inline-tool ai-inline-close" data-ai-tool="close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>关闭</button></div>
 <div class="ai-result-panel" id="aiResultPanel" style="display:none"><div class="ai-result-head"><span class="ai-result-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><b id="aiResultTitle">AI 续写结果</b><span class="tag blue">AI 生成</span></div><div class="ai-result-text" id="aiResultText" data-typewriter></div><div class="ai-result-actions"><div class="flex"><button class="btn primary sm" data-ai-result-action="replace">替换现有内容</button><button class="btn sm" data-ai-result-action="insert">插入到正文</button><button class="btn link sm" data-ai-result-action="regenerate"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6v5h-5"/><path d="M18 11a7 7 0 1 0 .5 4"/></svg>重新生成</button></div><div class="flex ai-result-feedback"><button class="btn link sm" data-ai-result-action="copy"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h4"/></svg>复制</button><button class="btn link sm" data-ai-result-action="like">赞</button><button class="btn link sm" data-ai-result-action="dislike">踩</button></div></div><div class="ai-result-foot">AI生成内容仅供参考，请遵守《服务条款》</div></div>
 </div>
 <div class="form-item"><span class="label">附件</span><div class="chips"><button class="btn" data-toast="打开附件选择">＋ 添加附件</button><span class="muted">单封总大小 ≤ 12MB</span></div></div>
@@ -62,7 +62,6 @@
 <aside class="contact-panel" id="contactPanel">
   <div class="ct-head"><b>通讯录</b><button type="button" class="ct-collapse" id="ctCollapse" title="收起通讯录"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
   <input class="ct-search" id="ctSearch" placeholder="搜索姓名 / 邮箱">
-  <div class="ct-tabs"><button type="button" class="on" data-group="all">全部</button><button type="button" data-group="customer">客户</button><button type="button" data-group="lead">线索</button><button type="button" data-group="supplier">供应商</button></div>
   <div class="ct-list" id="ctList">
     <div class="ct-item" data-name="Max Müller" data-mail="max@abc.de" data-group="customer"><div class="ct-ava">MM</div><div class="ct-info"><b>Max Müller</b><span>max@abc.de</span></div><div class="ct-acts"><button type="button" data-add="to" title="加入收件人">收</button><button type="button" data-add="cc" title="加入抄送">抄</button></div></div>
     <div class="ct-item" data-name="Anna Lee" data-mail="anna@global-trade.com" data-group="customer"><div class="ct-ava">AL</div><div class="ct-info"><b>Anna Lee</b><span>anna@global-trade.com</span></div><div class="ct-acts"><button type="button" data-add="to">收</button><button type="button" data-add="cc">抄</button></div></div>
@@ -75,8 +74,8 @@
 </aside>
 <button type="button" class="ct-reopen" id="ctReopen" title="展开通讯录"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg><span>通讯录</span></button>
 </div>
-<script src="../assets/page.js?v=20261215a"></script>
-<script src="../assets/mail-ai.js?v=20261207b"></script>
+<script src="../assets/page.js?v=20261215b"></script>
+<script src="../assets/mail-ai.js?v=20261215b"></script>
 <script>
 (function(){
   var $ = function(s,r){return (r||document).querySelector(s)};
@@ -115,32 +114,37 @@
     toggleCc.textContent = show ? '－抄送' : '＋抄送';
     if(show) $('#rcptCc').focus();
   });
-  $('#openCtBtn').addEventListener('click',function(){setPanel(true)});
+  // 群发单显：按钮式切换（与抄送一致）；激活后"收件人"→"群发单显"，输入框改提示文案
+  var massBtn=$('#massSendBtn'), rcptLabel=$('#rcptLabel'), rcptTo=$('#rcptTo'), massOn=false;
+  var NORMAL_PH='回车成签；可从右侧通讯录或 CRM 客户/线索邮箱挑选';
+  var MASS_PH='群发的邮件，采用一对一单独发送，每个收件人只看到自己的地址';
+  massBtn.addEventListener('click',function(){
+    massOn=!massOn;
+    massBtn.classList.toggle('on',massOn);
+    rcptLabel.textContent=massOn?'群发单显':'收件人';
+    rcptLabel.classList.toggle('mass-mode',massOn);
+    rcptTo.placeholder=massOn?MASS_PH:NORMAL_PH;
+    toast(massOn?'已切换为群发单显（演示）':'已切回收件人');
+  });
 
-  $('#massSend').addEventListener('change',function(){toast(this.checked?'已开启群发单显（演示）':'已关闭群发单显（演示）')});
-
-  // 通讯录展开/收起
-  var panel=$('#contactPanel'), reopen=$('#ctReopen');
+  // 通讯录展开/收起：默认展开，点击"通讯录"按钮或面板内收起按钮均切换
+  var panel=$('#contactPanel'), reopen=$('#ctReopen'), ctBtn=$('#openCtBtn');
   function setPanel(open){
-    if(open){panel.classList.remove('collapsed');reopen.classList.remove('show')}
-    else{panel.classList.add('collapsed');reopen.classList.add('show')}
+    if(open){panel.classList.remove('collapsed');reopen.classList.remove('show');ctBtn.classList.add('on')}
+    else{panel.classList.add('collapsed');reopen.classList.add('show');ctBtn.classList.remove('on')}
   }
+  ctBtn.addEventListener('click',function(){setPanel(panel.classList.contains('collapsed'))});
   $('#ctCollapse').addEventListener('click',function(){setPanel(false)});
   reopen.addEventListener('click',function(){setPanel(true)});
 
-  // 通讯录筛选 + 搜索
-  var curGroup='all';
+  // 通讯录搜索（分组已去掉，仅关键词过滤）
   function filterList(){
     var kw=($('#ctSearch').value||'').trim().toLowerCase();
     $$('.ct-item', $('#ctList')).forEach(function(it){
-      var okG = curGroup==='all' || it.getAttribute('data-group')===curGroup;
       var okK = !kw || (it.getAttribute('data-name')+' '+it.getAttribute('data-mail')).toLowerCase().indexOf(kw)>-1;
-      it.style.display = (okG&&okK)?'':'none';
+      it.style.display = okK?'':'none';
     });
   }
-  $$('.ct-tabs button').forEach(function(b){b.addEventListener('click',function(){
-    $$('.ct-tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');curGroup=b.getAttribute('data-group');filterList();
-  })});
   $('#ctSearch').addEventListener('input',filterList);
 
   // 添加联系人到收件人 / 抄送

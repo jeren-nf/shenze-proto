@@ -25,7 +25,7 @@ const PAGES = {
   "b-05-01":{t:"日历",f:"b-05-01-calendar.html",app:"front",ic:"calendar"},
   "b-07-01":{t:"邮箱绑定",f:"b-07-01-mail-bind.html",app:"front",ic:"settings"},
   "b-07-02":{t:"邮箱",f:"b-07-02-inbox.html",app:"front",ic:"inbox"},
-  "b-07-03":{t:"邮件阅读",f:"b-07-03-mail-read.html",app:"front",ic:"mail",hidden:1},
+  "b-07-03":{t:"邮件详情",f:"b-07-03-mail-read.html",app:"front",ic:"mail",hidden:1},
   "b-07-04":{t:"写邮件",f:"b-07-04-compose.html",app:"front",ic:"edit"},
   "b-07-05":{t:"客户速查",f:"b-07-05-mail-lookup.html",app:"front",ic:"search"},
   "b-08-01":{t:"账号与扫码",f:"b-08-01-wa-account.html",app:"front",ic:"phone"},
@@ -34,7 +34,6 @@ const PAGES = {
   "b-08-04":{t:"通话",f:"b-08-04-wa-calls.html",app:"front",ic:"phone"},
   "b-08-05":{t:"好友",f:"b-08-05-wa-contacts.html",app:"front",ic:"id-card"},
   "b-08-06":{t:"客户侧栏",f:"b-08-06-wa-sidepanel.html",app:"front",ic:"user",hidden:1},
-  "b-08-07":{t:"动态",f:"b-08-07-wa-status.html",app:"front",ic:"dot"},
   "b-08-08":{t:"影音内容",f:"b-08-08-wa-media.html",app:"front",ic:"image"},
   "b-08-09":{t:"我的",f:"b-08-09-wa-me.html",app:"front",ic:"user"},
   "b-09-01":{t:"AI三维获客",f:"b-09-01-ai-prospect.html",app:"front",ic:"sparkles"},
@@ -103,7 +102,7 @@ const PAGES = {
 const NAV_FRONT = [
   {mod:"首页",ic:"home",items:[["工作台","b-01"],["仪表盘","b-06"]]},
   {mod:"邮件中心",ic:"mail",items:[["邮箱","b-07-02"],["写邮件","b-07-04"],["客户速查","b-07-05"],["邮箱绑定","b-07-01"]]},
-  {mod:"即刻沟通",ic:"chat",items:[["对话","b-08-03"],["通话","b-08-04"],["动态","b-08-07"],["影音内容","b-08-08"],["我的","b-08-09"]]},
+  {mod:"即刻沟通",ic:"chat",items:[["对话","b-08-03"],["通话","b-08-04"],["影音内容","b-08-08"],["我的","b-08-09"]]},
   {mod:"AI智能体",ic:"sparkles",items:[["三维获客智能体","b-09-01"],["线索/客户背调智能体","b-09-02"],["营销内容生成智能体","b-09-03"],["客户盘活智能体","b-09-05"]]},
   {mod:"线索管理",ic:"magnet",items:[["线索","b-02-01"],["线索池","b-02-02"],["线索时间轴","b-02-03"]]},
   {mod:"客户管理",ic:"users",items:[["公海","b-03-01"],["客户","b-03-02"],["联系人","b-03-03"],["客户时间轴","b-03-04"],["跟进记录","b-03-05"]]},
@@ -128,6 +127,18 @@ const NAV_ADMIN = [
   {mod:"系统日志",ic:"file-text",items:[["用户操作日志","a-11-01"],["登录日志","a-11-02"],["数据导入导出","a-11-03"]]},
 ];
 const HOME = {front:"b-01",admin:"a-01"};
+
+/* 邮件详情：按主题多实例开页签（"邮件-主题前4字…"）。同一主题复用同一页签。 */
+const MAIL_TABS={};
+function mailPageId(subject){
+  subject=subject||"邮件";
+  if(MAIL_TABS[subject])return MAIL_TABS[subject];
+  const n=Object.keys(MAIL_TABS).length+1, id="b-07-03m"+n;
+  MAIL_TABS[subject]=id;
+  const short=String(subject).replace(/^re:\s*/i,"").slice(0,4);
+  PAGES[id]={t:"邮件-"+short+"…",f:"b-07-03-mail-read.html",app:"front",ic:"mail",hidden:1,subject:subject};
+  return id;
+}
 
 /* 图标：PAGES / NAV / BELLS 中的历史 emoji 统一映射为内联 SVG */
 function svgIc(name){
@@ -183,7 +194,7 @@ function toast(msg){ // 前置声明，addTab 中 15 个上限提示用到
 }
 
 // 版本参数：避免本地预览时 iframe 命中旧页面缓存
-const BUILD_VER="20261215a";
+const BUILD_VER="20261215b";
 function pageURL(f){return "pages/"+f+"?v="+BUILD_VER+"&t="+(cfg.theme||"blue")+"&fs="+(cfg.fontSize||"standard");}
 view.addEventListener("load",syncFrameTheme);
 function openPage(id){
@@ -296,7 +307,7 @@ function syncFab(){
   // 后台模式、AI 助手完整页、抽屉打开时均不显示悬浮球，避免遮挡内容
   b.classList.toggle("hidden", mode==="admin" || currentPage==="b-09-06" || !!(d&&d.classList.contains("show")));
 }
-const AI_CTX_PAGES={float:"ai-float.html",summary:"ai-summary.html",chat:"ai-chat-assist.html"};
+const AI_CTX_PAGES={float:"ai-float.html",summary:"ai-summary.html",chat:"ai-chat-assist.html",continue:"ai-compose-assist.html",polish:"ai-compose-assist.html"};
 function aiURLFor(type){
   const file=AI_CTX_PAGES[type]||AI_CTX_PAGES.float;
   let u=pageURL(file);
@@ -308,7 +319,16 @@ function openAiDrawer(opts){
   const o=opts||{}, type=o.type||"float";
   const f=document.getElementById("aiFrame"), d=document.getElementById("aiDrawer");
   const url=aiURLFor(type);
-  if(f&&f.getAttribute("src")!==url)f.setAttribute("src",url);
+  // 写邮件 AI 续写/润色：抽屉 iframe 加载后再下发指令，逐字输出
+  if(f){
+    const loadHandler=function(){
+      try{f.contentWindow.postMessage({aiInstruction:o.instruction||""},"*");}catch(e){}
+      f.removeEventListener("load",loadHandler);
+    };
+    if(o.instruction)f.addEventListener("load",loadHandler);
+    if(f.getAttribute("src")!==url)f.setAttribute("src",url);
+    else if(o.instruction){try{f.contentWindow.postMessage({aiInstruction:o.instruction},"*");}catch(e){}}
+  }
   if(d){d.classList.add("show");d.classList.remove("full");setFullIcon(false);}
   document.body.classList.remove("ai-full");
   notifyAiFull(false);
@@ -491,7 +511,7 @@ document.addEventListener("click",function(e){
 window.addEventListener("message",function(e){
   const d=e.data||{};
   if(d.pageClick){document.getElementById("avatarMenu").classList.remove("show");document.getElementById("stylePanel").classList.remove("show");}
-  if(d.openAi){openAiDrawer({type:d.openAi.type});}
+  if(d.openAi){openAiDrawer({type:d.openAi.type,instruction:d.openAi.instruction});}
   else if(d.aiAction){
     if(d.aiAction==="adopt"){
       closeAiDrawer();
@@ -502,10 +522,21 @@ window.addEventListener("message",function(e){
     }
   }
   else if(d.nav&&d.nav.id){
+    // 邮件详情：带主题则按主题多实例开页签（顶Tab=邮件-主题前4字…）
+    if(d.nav.id==="b-07-03"&&d.nav.subject){
+      const mid=mailPageId(d.nav.subject);
+      pendingNavQuery="subject="+encodeURIComponent(d.nav.subject);
+      closeAiDrawer();openPage(mid);return;
+    }
     // 「开启背调」等跨页动作携带参数：在下一次 openPage 时拼到 iframe URL
     if(d.nav.research)pendingNavQuery="company="+encodeURIComponent(d.nav.research);
     else if(d.nav.query)pendingNavQuery=d.nav.query;
     closeAiDrawer();openPage(d.nav.id);
+  }
+  else if(d.composeInsert){
+    // AI 续写/润色结果回填写信页正文（抽屉 → 框架 → 写信 iframe）
+    try{view.contentWindow.postMessage({composeInsert:d.composeInsert},"*");}catch(_){}
+    toast(d.composeInsert.mode==="replace"?"已替换正文内容":"已插入到正文");
   }
   else if(d.feedback){toast(d.feedback);}
   else if(d.toast){toast(d.toast);}

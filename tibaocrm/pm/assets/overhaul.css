@@ -1113,3 +1113,69 @@ body.pg{ padding:var(--page-pad) }
 .bf-w-logo{width:96px;height:144px;border-radius:0;background:transparent;box-shadow:none;overflow:visible;margin:0 auto 8px}
 .bf-w-logo .tibao-mascot-anim{--fw:96px}
 @media (prefers-reduced-motion:reduce){.tibao-mascot-anim{animation:none;-webkit-animation:none}}
+
+/* ===== 写信页：163 风格富文本工具栏 + 通讯录（20261214a） ===== */
+.compose-wrap{display:flex;gap:14px;align-items:stretch}
+.compose-main{flex:1 1 auto;min-width:0}
+/* 群发单显 / 抄送 / 通讯录 快捷行 */
+.compose-meta-row{display:flex;align-items:center;gap:14px;margin-top:-6px;margin-bottom:16px}
+.inline-check{display:inline-flex;align-items:center;gap:6px;color:var(--text);font-size:var(--fs-base);cursor:pointer}
+.inline-check input{accent-color:var(--primary);width:14px;height:14px}
+.ct-mini-btn{height:26px;padding:0 10px;border:1px solid var(--border);background:#fff;border-radius:var(--radius);color:var(--text);font-size:var(--fs-sm);cursor:pointer}
+.ct-mini-btn:hover{border-color:var(--primary);color:var(--primary)}
+/* 富文本工具栏 */
+.rt-toolbar{border:1px solid var(--border);border-bottom:none;border-radius:var(--radius) var(--radius) 0 0;background:#fafafa;padding:5px 8px}
+.rt-line{display:flex;align-items:center;gap:2px;flex-wrap:wrap;min-height:30px}
+.rt-line+.rt-line{border-top:1px solid var(--border-light);margin-top:3px;padding-top:4px}
+.rt-btn{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:26px;padding:0 5px;border:1px solid transparent;background:none;border-radius:4px;color:var(--text);font-size:13px;cursor:pointer}
+.rt-btn:hover{background:#fff;border-color:var(--border);color:var(--primary)}
+.rt-btn svg.ic{width:15px;height:15px}
+.rt-btn b,.rt-btn i,.rt-btn u,.rt-btn s{font-size:14px}
+.rt-sep{width:1px;height:18px;background:var(--border-light);margin:0 4px}
+.rt-select{position:relative}
+.rt-sel-btn,.rt-color-btn{display:inline-flex;align-items:center;gap:3px;height:26px;padding:0 7px;border:1px solid transparent;background:none;border-radius:4px;color:var(--text);font-size:13px;cursor:pointer;white-space:nowrap}
+.rt-sel-btn:hover,.rt-color-btn:hover{background:#fff;border-color:var(--border);color:var(--primary)}
+.rt-sel-btn svg.ic{width:13px;height:13px}
+.rt-color-btn{flex-direction:column;gap:0;padding:2px 6px}
+.rt-color-a{font-size:14px;font-weight:700;line-height:14px}
+.rt-color-bar{width:16px;height:3px;border-radius:2px;margin-top:1px}
+.rt-menu{display:none;position:absolute;top:100%;left:0;z-index:30;min-width:104px;background:#fff;border:1px solid var(--border);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.12);padding:4px;margin-top:2px}
+.rt-menu.open{display:block}
+.rt-menu>div{padding:6px 10px;border-radius:4px;font-size:13px;color:var(--text);cursor:pointer;white-space:nowrap}
+.rt-menu>div:hover{background:var(--primary-bg);color:var(--primary)}
+.rt-menu.sm>div{text-align:center;padding:5px 8px}
+.rt-menu.colors{min-width:auto;display:none;grid-template-columns:repeat(3,20px);gap:5px;padding:7px}
+.rt-menu.colors.open{display:grid}
+.rt-menu.colors>div{width:20px;height:20px;padding:0;border-radius:3px;border:1px solid rgba(0,0,0,.06)}
+.rt-menu.colors>div:hover{outline:2px solid var(--primary);outline-offset:1px}
+.rt-toolbar+.editor-body{border-radius:0 0 var(--radius) var(--radius)}
+/* 通讯录面板 */
+.contact-panel{flex:0 0 236px;width:236px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;display:flex;flex-direction:column;align-self:flex-start;position:relative;transition:flex-basis .2s,width .2s}
+.contact-panel.collapsed{flex-basis:0;width:0;border:none;overflow:visible}
+.contact-panel.collapsed>*{display:none}
+.ct-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--border-light)}
+.ct-head b{font-size:var(--fs-base)}
+.ct-collapse{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:none;background:none;color:var(--text-3);border-radius:4px;cursor:pointer}
+.ct-collapse:hover{background:var(--primary-bg);color:var(--primary)}
+.ct-collapse svg.ic{width:16px;height:16px}
+.ct-search{margin:10px 10px 6px;height:30px;padding:0 9px;border:1px solid var(--border);border-radius:var(--radius);font-size:var(--fs-sm);outline:none;width:calc(100% - 20px)}
+.ct-search:focus{border-color:var(--primary)}
+.ct-tabs{display:flex;gap:2px;padding:0 10px 8px;border-bottom:1px solid var(--border-light)}
+.ct-tabs button{flex:1;height:25px;border:none;border-radius:4px;background:none;color:var(--text-2);font-size:var(--fs-sm);cursor:pointer}
+.ct-tabs button:hover{background:var(--primary-bg)}
+.ct-tabs button.on{background:var(--primary-bg);color:var(--primary);font-weight:600}
+.ct-list{flex:1;overflow:auto;max-height:520px}
+.ct-item{display:flex;align-items:center;gap:8px;padding:9px 10px;border-bottom:1px solid var(--border-light)}
+.ct-item:hover{background:#fafbff}
+.ct-ava{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--primary-bg);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.ct-info{min-width:0;flex:1;display:flex;flex-direction:column;line-height:1.35}
+.ct-info b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ct-info span{font-size:11px;color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ct-acts{display:flex;gap:3px;flex:0 0 auto}
+.ct-acts button{height:22px;padding:0 6px;border:1px solid var(--border);background:#fff;color:var(--text-2);border-radius:4px;font-size:11px;cursor:pointer}
+.ct-acts button:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-bg)}
+.ct-foot{padding:8px 12px;font-size:11px;color:var(--text-3);border-top:1px solid var(--border-light)}
+.ct-reopen{display:none;position:absolute;right:0;top:0;height:34px;padding:0 10px;border:1px solid var(--border);background:#fff;border-radius:var(--radius);color:var(--text);font-size:var(--fs-sm);cursor:pointer;align-items:center;gap:4px}
+.ct-reopen.show{display:inline-flex}
+.ct-reopen svg.ic{width:14px;height:14px}
+@media(max-width:900px){.compose-wrap{flex-direction:column}.contact-panel{flex-basis:auto;width:100%}.contact-panel.collapsed{width:0}}

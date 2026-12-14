@@ -4,9 +4,158 @@
 <title>写信 · TiBAO CRM</title>
 <script>(function(){try{var m=new URLSearchParams(location.search);var t=m.get('t');if(t&&t!=='blue')document.documentElement.setAttribute('data-theme',t);var f=m.get('fs');if(f&&f!=='standard')document.documentElement.setAttribute('data-fontsize',f);}catch(e){}})();</script>
 <link rel="stylesheet" href="../assets/theme.css?v=20261207b">
-<link rel="stylesheet" href="../assets/overhaul.css?v=20261207b"></head>
+<link rel="stylesheet" href="../assets/overhaul.css?v=20261214a"></head>
 <body class="pg">
-<div class="page-head"><div class="page-title">写信</div><div class="flex"><button class="btn link" data-link="b-09-03">AI 生成</button><button class="btn" data-toast="草稿已保存">存草稿</button><button class="btn primary" data-toast="邮件已发送并归入已发送">发送</button></div></div><div class="card"><div class="form-item"><span class="label req">收件人</span><input class="input" placeholder="回车成签；可从 CRM 客户/线索邮箱挑选" value="max@abc.de"></div><div class="form-item"><span class="label req">主题</span><input class="input" value="Re: 报价确认 - QT-2026-018"></div><div class="form-item"><span class="label">正文</span><div class="editor-body" contenteditable="true">Hi Max，<br><br><span class="ai-selected">关于交期与付款方式的回复，我想先确认贵司可接受的交期范围，再给出对应方案。</span><br><br>（在 10:30 Max 写道…）</div><div class="ai-inline-toolbar" id="aiInlineToolbar"><span class="ai-inline-avatar"><img class="tibao-mascot-img" src="../assets/tibao-mascot.png?v=20261206" alt="TiBAO AI 助手"><em>1次</em></span><button class="ai-inline-tool" data-ai-tool="continue"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>AI续写</button><button class="ai-inline-tool" data-ai-tool="polish"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20H4V4h12v4"/><path d="M14 14l6-6 2 2-6 6-3 1z"/></svg>AI润色</button><button class="ai-inline-tool" data-ai-tool="translate"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18z"/></svg>AI翻译<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button><span class="ai-inline-divider"></span><button class="ai-inline-tool ai-inline-close" data-ai-tool="close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>关闭</button></div><div class="ai-result-panel" id="aiResultPanel" style="display:none"><div class="ai-result-head"><span class="ai-result-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><b id="aiResultTitle">AI 续写结果</b><span class="tag blue">AI 生成</span></div><div class="ai-result-text" id="aiResultText" data-typewriter></div><div class="ai-result-actions"><div class="flex"><button class="btn primary sm" data-ai-result-action="replace">替换现有内容</button><button class="btn sm" data-ai-result-action="insert">插入到正文</button><button class="btn link sm" data-ai-result-action="regenerate"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6v5h-5"/><path d="M18 11a7 7 0 1 0 .5 4"/></svg>重新生成</button></div><div class="flex ai-result-feedback"><button class="btn link sm" data-ai-result-action="copy"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h4"/></svg>复制</button><button class="btn link sm" data-ai-result-action="like">赞</button><button class="btn link sm" data-ai-result-action="dislike">踩</button></div></div><div class="ai-result-foot">AI生成内容仅供参考，请遵守《服务条款》</div></div></div><div class="form-item"><span class="label">附件</span><div class="chips"><button class="btn" data-toast="打开附件选择">＋ 添加附件</button><span class="muted">单封总大小 ≤ 12MB</span></div></div><div class="notice info"><span>发送前校验：收件人与附件读取中会被拦截；正文提到附件但未添加时二次确认</span><span class="grow"></span></div></div>
+<div class="page-head"><div class="page-title">写信</div><div class="flex"><button class="btn link" data-link="b-09-03">AI 生成</button><button class="btn" data-toast="草稿已保存">存草稿</button><button class="btn primary" data-toast="邮件已发送并归入已发送">发送</button><button class="btn" data-toast="已取消，返回邮箱">取消</button></div></div>
+<div class="compose-wrap">
+<div class="compose-main card">
+<div class="form-item"><span class="label req">收件人</span><input class="input" placeholder="回车成签；可从右侧通讯录或 CRM 客户/线索邮箱挑选" id="rcptTo" value="max@abc.de"></div>
+<div class="form-item" id="ccRow" style="display:none"><span class="label">抄送</span><input class="input" placeholder="多个邮箱用逗号分隔；可点右侧通讯录添加" id="rcptCc"></div>
+<div class="form-item compose-meta-row">
+  <label class="inline-check"><input type="checkbox" id="massSend"> 群发单显</label>
+  <span class="muted">收件人各自收到一封、彼此不可见</span>
+</div>
+<div class="form-item"><span class="label req">主题</span><input class="input" value="Re: 报价确认 - QT-2026-018"></div>
+<div class="form-item"><span class="label">正文</span>
+<div class="rt-toolbar" id="rtToolbar">
+  <div class="rt-line">
+    <button type="button" class="rt-btn" data-cmd="undo" title="撤销" data-toast="撤销（演示）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+    <button type="button" class="rt-btn" data-cmd="clear" title="清除格式" data-toast="清除格式（演示）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12"/><path d="m8 20 8-8-4-4-6 6z"/><path d="M14 8 18 4"/></svg></button>
+    <button type="button" class="rt-btn" data-cmd="brush" title="格式刷" data-toast="格式刷（演示）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 6-8 8-6-6z"/><path d="M10 12c-2 1-3 3-3 6 3 0 5-1 6-3"/></svg></button>
+    <span class="rt-sep"></span>
+    <div class="rt-select"><button type="button" class="rt-sel-btn" data-toggle="fontMenu">宋体 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m6 9 6 6 6-6"/></svg></button><div class="rt-menu" id="fontMenu"><div data-cmd="font" data-val="宋体">宋体</div><div data-cmd="font" data-val="微软雅黑">微软雅黑</div><div data-cmd="font" data-val="黑体">黑体</div><div data-cmd="font" data-val="Arial">Arial</div><div data-cmd="font" data-val="Times New Roman">Times New Roman</div></div></div>
+    <div class="rt-select"><button type="button" class="rt-sel-btn" data-toggle="sizeMenu">14px <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m6 9 6 6 6-6"/></svg></button><div class="rt-menu sm" id="sizeMenu"><div data-cmd="size" data-val="12">12px</div><div data-cmd="size" data-val="14">14px</div><div data-cmd="size" data-val="16">16px</div><div data-cmd="size" data-val="18">18px</div><div data-cmd="size" data-val="24">24px</div><div data-cmd="size" data-val="32">32px</div></div></div>
+    <span class="rt-sep"></span>
+    <button type="button" class="rt-btn" data-cmd="bold" title="加粗" data-toast="加粗（演示）"><b>B</b></button>
+    <button type="button" class="rt-btn" data-cmd="italic" title="斜体" data-toast="斜体（演示）"><i>I</i></button>
+    <button type="button" class="rt-btn" data-cmd="underline" title="下划线" data-toast="下划线（演示）"><u>U</u></button>
+    <button type="button" class="rt-btn" data-cmd="strike" title="删除线" data-toast="删除线（演示）"><s>S</s></button>
+    <span class="rt-sep"></span>
+    <div class="rt-select"><button type="button" class="rt-color-btn" data-toggle="colorMenu" title="字体颜色"><span class="rt-color-a">A</span><span class="rt-color-bar" style="background:#e4393c"></span></button><div class="rt-menu colors" id="colorMenu"><div data-cmd="color" data-val="#e4393c" style="background:#e4393c"></div><div data-cmd="color" data-val="#000000" style="background:#000"></div><div data-cmd="color" data-val="#1a73e8" style="background:#1a73e8"></div><div data-cmd="color" data-val="#00897b" style="background:#00897b"></div><div data-cmd="color" data-val="#8e24aa" style="background:#8e24aa"></div><div data-cmd="color" data-val="#ed6c02" style="background:#ed6c02"></div></div></div>
+    <div class="rt-select"><button type="button" class="rt-color-btn" data-toggle="bgMenu" title="字体背景"><span class="rt-color-a">A</span><span class="rt-color-bar" style="background:#fff176"></span></button><div class="rt-menu colors" id="bgMenu"><div data-cmd="bg" data-val="#fff176" style="background:#fff176"></div><div data-cmd="bg" data-val="#c8e6c9" style="background:#c8e6c9"></div><div data-cmd="bg" data-val="#bbdefb" style="background:#bbdefb"></div><div data-cmd="bg" data-val="#ffe0b2" style="background:#ffe0b2"></div><div data-cmd="bg" data-val="#f8bbd0" style="background:#f8bbd0"></div><div data-cmd="bg" data-val="#ffffff" style="background:#fff;border:1px solid var(--border)"></div></div></div>
+  </div>
+  <div class="rt-line">
+    <div class="rt-select"><button type="button" class="rt-sel-btn" data-toggle="alignMenu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg> 对齐 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m6 9 6 6 6-6"/></svg></button><div class="rt-menu" id="alignMenu"><div data-cmd="align" data-val="left">左对齐</div><div data-cmd="align" data-val="center">居中</div><div data-cmd="align" data-val="right">右对齐</div><div data-cmd="align" data-val="justify">两端对齐</div></div></div>
+    <button type="button" class="rt-btn" data-cmd="olist" title="有序列表" data-toast="有序列表（演示）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 6h10M10 12h10M10 18h10"/><text x="2" y="8" font-size="8" fill="currentColor" stroke="none">1</text><text x="2" y="14" font-size="8" fill="currentColor" stroke="none">2</text><text x="2" y="20" font-size="8" fill="currentColor" stroke="none">3</text></svg></button>
+    <button type="button" class="rt-btn" data-cmd="ulist" title="无序列表" data-toast="无序列表（演示）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 6h10M10 12h10M10 18h10"/><circle cx="4" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.4" fill="currentColor" stroke="none"/></svg></button>
+    <button type="button" class="rt-btn" data-cmd="indent" title="增加缩进" data-toast="增加缩进（演示）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6h9M11 12h9M11 18h9"/><path d="m3 8 3 4-3 4"/></svg></button>
+    <button type="button" class="rt-btn" data-cmd="outdent" title="减少缩进" data-toast="减少缩进（演示）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6h9M11 12h9M11 18h9"/><path d="m6 8-3 4 3 4"/></svg></button>
+    <div class="rt-select"><button type="button" class="rt-sel-btn" data-toggle="lhMenu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg> 行高 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m6 9 6 6 6-6"/></svg></button><div class="rt-menu sm" id="lhMenu"><div data-cmd="lh" data-val="1">1.0</div><div data-cmd="lh" data-val="1.5">1.5</div><div data-cmd="lh" data-val="1.9">1.9</div><div data-cmd="lh" data-val="2.5">2.5</div></div></div>
+    <span class="rt-sep"></span>
+    <button type="button" class="rt-btn" data-cmd="image" title="添加图片" data-toast="添加图片（演示）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5L5 20"/></svg></button>
+    <button type="button" class="rt-btn" data-cmd="table" title="添加表格" data-toast="添加表格（演示）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg></button>
+    <button type="button" class="rt-btn" data-cmd="link" title="插入链接" data-toast="插入链接（演示）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg></button>
+    <button type="button" class="rt-btn" data-cmd="unlink" title="删除链接" data-toast="删除链接（演示）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 13a5 5 0 0 0 0-7l-1-1"/><path d="M6 11a5 5 0 0 0 0 7l1 1"/><path d="M2 2l20 20"/></svg></button>
+  </div>
+</div>
+<div class="editor-body" contenteditable="true">Hi Max，<br><br><span class="ai-selected">关于交期与付款方式的回复，我想先确认贵司可接受的交期范围，再给出对应方案。</span><br><br>（在 10:30 Max 写道…）</div>
+<div class="ai-inline-toolbar" id="aiInlineToolbar"><span class="ai-inline-avatar"><img class="tibao-mascot-img" src="../assets/tibao-mascot.png?v=20261206" alt="TiBAO AI 助手"><em>1次</em></span><button class="ai-inline-tool" data-ai-tool="continue"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>AI续写</button><button class="ai-inline-tool" data-ai-tool="polish"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20H4V4h12v4"/><path d="M14 14l6-6 2 2-6 6-3 1z"/></svg>AI润色</button><button class="ai-inline-tool" data-ai-tool="translate"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18z"/></svg>AI翻译<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button><span class="ai-inline-divider"></span><button class="ai-inline-tool ai-inline-close" data-ai-tool="close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>关闭</button></div>
+<div class="ai-result-panel" id="aiResultPanel" style="display:none"><div class="ai-result-head"><span class="ai-result-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><b id="aiResultTitle">AI 续写结果</b><span class="tag blue">AI 生成</span></div><div class="ai-result-text" id="aiResultText" data-typewriter></div><div class="ai-result-actions"><div class="flex"><button class="btn primary sm" data-ai-result-action="replace">替换现有内容</button><button class="btn sm" data-ai-result-action="insert">插入到正文</button><button class="btn link sm" data-ai-result-action="regenerate"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6v5h-5"/><path d="M18 11a7 7 0 1 0 .5 4"/></svg>重新生成</button></div><div class="flex ai-result-feedback"><button class="btn link sm" data-ai-result-action="copy"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h4"/></svg>复制</button><button class="btn link sm" data-ai-result-action="like">赞</button><button class="btn link sm" data-ai-result-action="dislike">踩</button></div></div><div class="ai-result-foot">AI生成内容仅供参考，请遵守《服务条款》</div></div>
+</div>
+<div class="form-item"><span class="label">附件</span><div class="chips"><button class="btn" data-toast="打开附件选择">＋ 添加附件</button><span class="muted">单封总大小 ≤ 12MB</span></div></div>
+<div class="notice info"><span>发送前校验：收件人与附件读取中会被拦截；正文提到附件但未添加时二次确认</span><span class="grow"></span></div>
+</div>
+<aside class="contact-panel" id="contactPanel">
+  <div class="ct-head"><b>通讯录</b><button type="button" class="ct-collapse" id="ctCollapse" title="收起通讯录"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
+  <input class="ct-search" id="ctSearch" placeholder="搜索姓名 / 邮箱">
+  <div class="ct-tabs"><button type="button" class="on" data-group="all">全部</button><button type="button" data-group="customer">客户</button><button type="button" data-group="lead">线索</button><button type="button" data-group="supplier">供应商</button></div>
+  <div class="ct-list" id="ctList">
+    <div class="ct-item" data-name="Max Müller" data-mail="max@abc.de" data-group="customer"><div class="ct-ava">MM</div><div class="ct-info"><b>Max Müller</b><span>max@abc.de</span></div><div class="ct-acts"><button type="button" data-add="to" title="加入收件人">收</button><button type="button" data-add="cc" title="加入抄送">抄</button></div></div>
+    <div class="ct-item" data-name="Anna Lee" data-mail="anna@global-trade.com" data-group="customer"><div class="ct-ava">AL</div><div class="ct-info"><b>Anna Lee</b><span>anna@global-trade.com</span></div><div class="ct-acts"><button type="button" data-add="to">收</button><button type="button" data-add="cc">抄</button></div></div>
+    <div class="ct-item" data-name="John Smith" data-mail="john@smoothline.co.uk" data-group="lead"><div class="ct-ava">JS</div><div class="ct-info"><b>John Smith</b><span>john@smoothline.co.uk</span></div><div class="ct-acts"><button type="button" data-add="to">收</button><button type="button" data-add="cc">抄</button></div></div>
+    <div class="ct-item" data-name=" Sophia Rossi" data-mail="sophia@moda-it.com" data-group="lead"><div class="ct-ava">SR</div><div class="ct-info"><b>Sophia Rossi</b><span>sophia@moda-it.com</span></div><div class="ct-acts"><button type="button" data-add="to">收</button><button type="button" data-add="cc">抄</button></div></div>
+    <div class="ct-item" data-name="东莞华兴鞋业" data-mail="sales@huaxing-shoes.cn" data-group="supplier"><div class="ct-ava">华</div><div class="ct-info"><b>东莞华兴鞋业</b><span>sales@huaxing-shoes.cn</span></div><div class="ct-acts"><button type="button" data-add="to">收</button><button type="button" data-add="cc">抄</button></div></div>
+    <div class="ct-item" data-name="Peter Novak" data-mail="peter@novak-gmbh.de" data-group="customer"><div class="ct-ava">PN</div><div class="ct-info"><b>Peter Novak</b><span>peter@novak-gmbh.de</span></div><div class="ct-acts"><button type="button" data-add="to">收</button><button type="button" data-add="cc">抄</button></div></div>
+  </div>
+  <div class="ct-foot">共 6 位联系人</div>
+</aside>
+<button type="button" class="ct-reopen" id="ctReopen" title="展开通讯录"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg><span>通讯录</span></button>
+</div>
 <script src="../assets/page.js?v=20261207b"></script>
 <script src="../assets/mail-ai.js?v=20261207b"></script>
+<script>
+(function(){
+  var $ = function(s,r){return (r||document).querySelector(s)};
+  var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  function toast(msg){try{parent.postMessage({toast:msg},'*')}catch(e){}}
+
+  // 抄送显隐
+  var ccRow = $('#ccRow');
+  var metaRow = $('.compose-meta-row');
+  // 群发单显 / 通讯录 快捷开关放进 meta 行
+  var toggleCc = document.createElement('button');
+  toggleCc.type='button'; toggleCc.className='ct-mini-btn'; toggleCc.textContent='＋ 抄送';
+  toggleCc.addEventListener('click',function(){
+    var show = ccRow.style.display==='none';
+    ccRow.style.display = show ? '' : 'none';
+    toggleCc.textContent = show ? '－ 抄送' : '＋ 抄送';
+    if(show) $('#rcptCc').focus();
+  });
+  metaRow.insertBefore(toggleCc, metaRow.firstChild);
+  var openCtBtn = document.createElement('button');
+  openCtBtn.type='button'; openCtBtn.className='ct-mini-btn'; openCtBtn.textContent='通讯录';
+  openCtBtn.addEventListener('click',function(){setPanel(true)});
+  metaRow.appendChild(openCtBtn);
+
+  $('#massSend').addEventListener('change',function(){toast(this.checked?'已开启群发单显（演示）':'已关闭群发单显（演示）')});
+
+  // 通讯录展开/收起
+  var panel=$('#contactPanel'), reopen=$('#ctReopen');
+  function setPanel(open){
+    if(open){panel.classList.remove('collapsed');reopen.classList.remove('show')}
+    else{panel.classList.add('collapsed');reopen.classList.add('show')}
+  }
+  $('#ctCollapse').addEventListener('click',function(){setPanel(false)});
+  reopen.addEventListener('click',function(){setPanel(true)});
+
+  // 通讯录筛选 + 搜索
+  var curGroup='all';
+  function filterList(){
+    var kw=($('#ctSearch').value||'').trim().toLowerCase();
+    $$('.ct-item', $('#ctList')).forEach(function(it){
+      var okG = curGroup==='all' || it.getAttribute('data-group')===curGroup;
+      var okK = !kw || (it.getAttribute('data-name')+' '+it.getAttribute('data-mail')).toLowerCase().indexOf(kw)>-1;
+      it.style.display = (okG&&okK)?'':'none';
+    });
+  }
+  $$('.ct-tabs button').forEach(function(b){b.addEventListener('click',function(){
+    $$('.ct-tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');curGroup=b.getAttribute('data-group');filterList();
+  })});
+  $('#ctSearch').addEventListener('input',filterList);
+
+  // 添加联系人到收件人 / 抄送
+  $('#ctList').addEventListener('click',function(e){
+    var btn=e.target.closest('[data-add]'); if(!btn)return;
+    var item=btn.closest('.ct-item'), mail=item.getAttribute('data-mail'), target=btn.getAttribute('data-add');
+    if(target==='cc' && ccRow.style.display==='none'){
+      ccRow.style.display=''; toggleCc.textContent='－ 抄送';
+    }
+    var input = target==='to' ? $('#rcptTo') : $('#rcptCc');
+    var cur=(input.value||'').trim();
+    if(cur.indexOf(mail)>-1){toast('该联系人已在'+(target==='to'?'收件人':'抄送')+'中');return}
+    input.value = cur ? cur+', '+mail : mail;
+    toast('已添加到'+(target==='to'?'收件人':'抄送')+'：'+mail);
+  });
+
+  // 富文本工具栏：下拉开合 + 选项轻提示（仅 UI 展示）
+  $$('#rtToolbar [data-toggle]').forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var menu=$('#'+btn.getAttribute('data-toggle')), willOpen = !menu.classList.contains('open');
+      $$('#rtToolbar .rt-menu').forEach(function(m){m.classList.remove('open')});
+      if(willOpen) menu.classList.add('open');
+    });
+  });
+  document.addEventListener('click',function(){$$('#rtToolbar .rt-menu').forEach(function(m){m.classList.remove('open')})});
+  $$('#rtToolbar [data-cmd]').forEach(function(opt){
+    opt.addEventListener('click',function(e){
+      e.stopPropagation();
+      var cmd=opt.getAttribute('data-cmd'), val=opt.getAttribute('data-val');
+      $$('#rtToolbar .rt-menu').forEach(function(m){m.classList.remove('open')});
+      var label = {font:'字体',size:'字号',color:'字体颜色',bg:'字体背景',align:'对齐方式',lh:'行高'}[cmd]||cmd;
+      toast((label?label+'已设为 '+(val||'')+'（演示）':'已执行 '+cmd+'（演示）'));
+    });
+  });
+})();
+</script>
 </body></html>
